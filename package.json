@@ -1,0 +1,46 @@
+{
+  "name": "gravity_crema",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build-web.mjs",
+    "build:qa": "node scripts/build-web.mjs --qa-hooks",
+    "android:assets": "node scripts/generate-android-assets.mjs",
+    "android:debug": "node scripts/build-android-debug.mjs",
+    "android:release-key": "node scripts/generate-android-upload-key.mjs",
+    "android:bundle": "node scripts/build-android-release.mjs",
+    "android:smoke": "node scripts/android-smoke-test.mjs",
+    "android:setup-avd": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-android-ci-avd.ps1",
+    "android:sync": "npm run build && npm run android:assets && cap sync android",
+    "android:open": "cap open android",
+    "android:run": "npm run build && npm run android:assets && cap run android",
+    "qa:visual:mobile": "node scripts/qa-visual-mobile.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.5",
+    "@capacitor/core": "^7.6.5",
+    "@capacitor/haptics": "^7.0.5",
+    "@capacitor/share": "^7.0.4",
+    "@capacitor/splash-screen": "^7.0.5",
+    "@capacitor/status-bar": "^7.0.6",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.4.1",
+    "playwright": "^1.60.0",
+    "sharp": "^0.34.5",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^4.1.7"
+  }
+}

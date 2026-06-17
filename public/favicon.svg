@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="gravitU">
+  <rect width="64" height="64" rx="14" fill="#5b1020"/>
+  <rect x="6" y="6" width="52" height="52" rx="12" fill="#72152b"/>
+  <path d="M10 45h44v7H10z" fill="#d7a642"/>
+  <path d="M13 17h38l5 16-24 20L8 33z" fill="#fff8e8"/>
+  <path d="M17 21h30l4 10-19 16-19-16z" fill="#5b1020"/>
+  <circle cx="32" cy="30" r="11" fill="#fff8e8"/>
+  <text x="32" y="35" fill="#5b1020" font-family="Arial, sans-serif" font-size="12" font-weight="900" text-anchor="middle">gU</text>
+</svg>

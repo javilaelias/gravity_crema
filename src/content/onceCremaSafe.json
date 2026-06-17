@@ -1,0 +1,141 @@
+{
+  "id": "once-crema-safe-v1",
+  "boardSize": 4,
+  "winRank": 10,
+  "spawnWeights": [
+    { "rank": 0, "weight": 88 },
+    { "rank": 1, "weight": 12 }
+  ],
+  "tileLevels": [
+    {
+      "rank": 0,
+      "value": 2,
+      "key": "hincha",
+      "label": "Hincha",
+      "shortLabel": "Hincha",
+      "color": "#fff3d3",
+      "textColor": "#4a1723",
+      "icon": "scarf"
+    },
+    {
+      "rank": 1,
+      "value": 4,
+      "key": "socio",
+      "label": "Socio",
+      "shortLabel": "Socio",
+      "color": "#f0dfbc",
+      "textColor": "#4a1723",
+      "icon": "ticket"
+    },
+    {
+      "rank": 2,
+      "value": 8,
+      "key": "canterano",
+      "label": "Canterano",
+      "shortLabel": "Cantera",
+      "color": "#e7c88e",
+      "textColor": "#3f1520",
+      "icon": "boot"
+    },
+    {
+      "rank": 3,
+      "value": 16,
+      "key": "debutante",
+      "label": "Debutante",
+      "shortLabel": "Debut",
+      "color": "#dca85f",
+      "textColor": "#351019",
+      "icon": "flag"
+    },
+    {
+      "rank": 4,
+      "value": 32,
+      "key": "titular",
+      "label": "Titular",
+      "shortLabel": "Titular",
+      "color": "#b84146",
+      "textColor": "#fff8e8",
+      "icon": "shirt"
+    },
+    {
+      "rank": 5,
+      "value": 64,
+      "key": "goleador",
+      "label": "Goleador",
+      "shortLabel": "Gol",
+      "color": "#8c2032",
+      "textColor": "#fff8e8",
+      "icon": "ball"
+    },
+    {
+      "rank": 6,
+      "value": 128,
+      "key": "capitan",
+      "label": "Capitán",
+      "shortLabel": "Capitán",
+      "color": "#651525",
+      "textColor": "#fff8e8",
+      "icon": "armband",
+      "milestone": true
+    },
+    {
+      "rank": 7,
+      "value": 256,
+      "key": "idolo",
+      "label": "Ídolo",
+      "shortLabel": "Ídolo",
+      "color": "#4d101e",
+      "textColor": "#ffe9ad",
+      "icon": "spark"
+    },
+    {
+      "rank": 8,
+      "value": 512,
+      "key": "campeon",
+      "label": "Campeón",
+      "shortLabel": "Campeón",
+      "color": "#335f42",
+      "textColor": "#fff8e8",
+      "icon": "cup",
+      "milestone": true
+    },
+    {
+      "rank": 9,
+      "value": 1024,
+      "key": "leyenda",
+      "label": "Leyenda",
+      "shortLabel": "Leyenda",
+      "color": "#263d33",
+      "textColor": "#ffe9ad",
+      "icon": "laurel"
+    },
+    {
+      "rank": 10,
+      "value": 2048,
+      "key": "eterno",
+      "label": "Eterno",
+      "shortLabel": "Eterno",
+      "color": "#171717",
+      "textColor": "#ffd777",
+      "icon": "star",
+      "milestone": true
+    },
+    {
+      "rank": 11,
+      "value": 4096,
+      "key": "gloria-maxima",
+      "label": "Gloria Máxima",
+      "shortLabel": "Gloria",
+      "color": "#050505",
+      "textColor": "#fff1ba",
+      "icon": "crown",
+      "milestone": true
+    }
+  ],
+  "theme": {
+    "name": "Crema seguro",
+    "background": "#f6eddc",
+    "board": "#5b1020",
+    "accent": "#d7a642"
+  }
+}

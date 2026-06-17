@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">gravitU</string>
+    <string name="title_activity_main">gravitU</string>
+    <string name="package_name">com.gravitycrema.oncecrema</string>
+    <string name="custom_url_scheme">com.gravitycrema.oncecrema</string>
+</resources>

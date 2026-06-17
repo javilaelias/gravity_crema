@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="gravitU">
+  <rect width="512" height="512" fill="#5b1020"/>
+  <rect x="50" y="50" width="412" height="412" rx="100" fill="#72152b"/>
+  <path d="M84 364h344v68H84z" fill="#d7a642"/>
+  <path d="M126 124h260l44 118-174 148L82 242z" fill="#fff8e8"/>
+  <path d="M152 162h208l30 76-134 112-134-112z" fill="#5b1020"/>
+  <path d="M160 232h192" stroke="#d7a642" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="256" cy="238" r="86" fill="#fff8e8"/>
+  <text x="256" y="274" fill="#5b1020" font-family="Arial, sans-serif" font-size="94" font-weight="900" text-anchor="middle">gU</text>
+</svg>
