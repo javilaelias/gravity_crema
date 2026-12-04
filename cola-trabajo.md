@@ -160,6 +160,7 @@
 - [ ] M3 [manual]: revisar la política, definir titular y correo (reemplaza `CONTACTO_PENDIENTE`) y publicarla en URL pública (Play la exige). Provisional: `privacy.html` dentro de la app.
       ⏸ bloqueado 2026-12-04 #aab286: [humano] definir titular y correo de contacto y publicar privacy.html en una URL pública
 - [ ] M4 [manual]: aprobar o reemplazar icono y splash de G5 (`public/icons/app-icon.svg`, `maskable-icon.svg`, luego `npm run android:assets`).
+      ⏸ bloqueado 2026-12-04 #03cb5a: [humano] aprobar o reemplazar icono y splash de G5 (public/icons/app-icon.svg y maskable-icon.svg) y correr npm run android:assets
 
 ## Lanzador (run.bat)
 
