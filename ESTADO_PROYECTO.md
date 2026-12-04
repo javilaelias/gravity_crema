@@ -13,6 +13,7 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 - G5 hecho: marca sin letras (pelota sobre fichas), splash por tema, iconos y splash nativo regenerados, SW v2; detalle en `openspec/changes/archive/2026-12-04-g5-marca-final`.
 - G6 hecho: política ES/EN borrador (`docs/PRIVACY.md`, `privacy.html`), Borrar mis datos, SW v3; detalle en `openspec/changes/archive/2026-12-04-g6-privacidad-datos`.
 - G7 hecho: enganche futuro a CremayGuinda solo documentado (`docs/INTEGRACION-CREMAYGUINDA.md`); sigue APARTE en v1.0.0; detalle en `openspec/changes/archive/2026-12-04-g7-integracion-cremayguinda`.
+- G9 hecho: ficha Play ES/EN borrador (`docs/PLAY-STORE.md`), assets en `store/` (`npm run store:assets`); detalle en `openspec/changes/archive/2026-12-04-g9-ficha-tienda`.
 
 ## Stack e infraestructura
 

@@ -5,6 +5,7 @@
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
+import { seedStorage } from "./lib/seed-storage.mjs";
 
 const outputDir = "qa/mobile-visual";
 const languages = ["es", "en"];
@@ -31,56 +32,6 @@ if (!baseUrl) {
   const { preview } = await import("vite");
   previewServer = await preview({ preview: { host: "127.0.0.1", port: 4173, strictPort: false, open: false } });
   baseUrl = previewServer.resolvedUrls.local[0];
-}
-
-function seedStorage({ language, theme, onboardingSeen }) {
-  window.localStorage.clear();
-  window.localStorage.setItem(
-    "gravity-crema-preferences-v1",
-    JSON.stringify({ soundEnabled: true, hapticsEnabled: true, language, theme }),
-  );
-  if (onboardingSeen) {
-    window.localStorage.setItem("gravity-crema-onboarding-v3", "seen");
-  }
-  const now = new Date().toISOString();
-  window.localStorage.setItem(
-    "gravity-crema-local-stats-v1",
-    JSON.stringify({
-      version: 1,
-      updatedAt: now,
-      stats: {
-        gamesPlayed: 12,
-        gamesFinished: 8,
-        wins: 2,
-        losses: 6,
-        shares: 3,
-        bestScore: 2480,
-        bestRank: 8,
-        totalMoves: 382,
-        mergeMoves: 127,
-      },
-      countedGameSeeds: [],
-      finishedGameSeeds: [],
-    }),
-  );
-  window.localStorage.setItem(
-    "gravity-crema-local-achievements-v1",
-    JSON.stringify({
-      version: 1,
-      updatedAt: now,
-      achievements: {
-        first_match: { progress: 1, unlockedAt: now },
-        first_merge: { progress: 1, unlockedAt: now },
-        rank_capitan: { progress: 6, unlockedAt: now },
-        rank_campeon: { progress: 8, unlockedAt: now },
-        rank_eterno: { progress: 8 },
-        first_win: { progress: 1, unlockedAt: now },
-        first_share: { progress: 1, unlockedAt: now },
-        ten_matches: { progress: 10, unlockedAt: now },
-      },
-      countedGameSeeds: [],
-    }),
-  );
 }
 
 // Corre en la página: devuelve los desbordes visibles.

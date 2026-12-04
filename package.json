@@ -17,6 +17,7 @@
     "android:open": "cap open android",
     "android:run": "npm run build && npm run android:assets && cap run android",
     "qa:visual:mobile": "node scripts/qa-visual-mobile.mjs",
+    "store:assets": "node scripts/generate-store-assets.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview"
