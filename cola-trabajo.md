@@ -128,12 +128,16 @@
       Aceptación: lista cada cambio futuro con archivo y línea, el contrato y las correcciones señaladas;
       ningún archivo de `src/` ni `vite.config.ts` cambia.
       QA: juvinqa APROBADO
-- [ ] G8: portabilidad y matriz de QA visual — `qa-visual-mobile.mjs` recorre idioma × tema × 360/412 px × 4 vistas, detecta desbordes de texto en EN y guarda capturas en `qa/mobile-visual`; limpieza de `qa/`. Riesgo: mecánico.
+- [x] G8: portabilidad y matriz de QA visual — `qa-visual-mobile.mjs` recorre idioma × tema × 360/412 px × 4 vistas, detecta desbordes de texto en EN y guarda capturas en `qa/mobile-visual`; limpieza de `qa/`. Riesgo: mecánico. - cerrado 2026-12-04: G8 — matriz QA visual es/en × claro/oscuro × 360/412 × onboarding + 4 vistas con detector de desbordes (0 en 40 capturas); desbordes a 360 px corregidos en CSS; qa/ versiona solo lo declarado (51 archivos fuera del índice); npm ci + typecheck + test + build sin .tools/
       La clave de onboarding y los selectores ya se corrigieron en G1: aquí solo se amplía la matriz.
       Limpieza: `git rm --cached` de logcat/ANR/XML/PNG sueltos de `qa/` (hoy 44 archivos versionados) +
       `.gitignore` de lo generado. `npm ci` + typecheck + test + build deben funcionar sin `.tools/`.
       Aceptación: el script corre y reporta 0 desbordes; `git ls-files qa` lista solo lo declarado; mismos
       comandos válidos en esta PC y en la del cuarto (`D:\MV\gravity_crema`).
+      QA: juvinqa APROBADO
+      `node scripts/qa-visual-mobile.mjs` → "40 capturas en qa/mobile-visual; desbordes: 0"
+      `git ls-files qa` → qa/README.md, qa/g5-marca/sheet.mjs, qa/g5-marca/splash.mjs
+      `npm run test` → Tests 85 passed (85)
 - [ ] G9: ficha de tienda — `docs/PLAY-STORE.md` ES/EN: título, descripciones corta/larga, categoría, clasificación, "Seguridad de los datos" (coherente con G6); capturas y gráficos en `store/`. Riesgo: pequeño — docs y assets generados.
       Assets: capturas 1080×1920 por Playwright en ES y EN (claro/oscuro), icono 512 y gráfico 1024×500.
       Textos BORRADOR hasta M3.
