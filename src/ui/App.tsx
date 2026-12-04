@@ -34,8 +34,9 @@ import {
 } from "../services/localAchievements";
 import { loadLocalStats, subscribeLocalStats } from "../services/localStats";
 import { isStandaloneDisplay, type InstallPromptEvent } from "../services/pwa";
-import { sharePayload } from "../services/share";
+import { buildSharePayload, sharePayload } from "../services/share";
 import { languages, type Language } from "../i18n";
+import { tileLabel, tileShortLabel } from "../i18n/content";
 import { buildI18nValue, I18nProvider, useI18n } from "../i18n/I18nProvider";
 import AchievementToast from "./AchievementToast";
 import AchievementsScreen from "./AchievementsScreen";
@@ -301,7 +302,7 @@ export default function App() {
           name: "milestone",
           params: {
             rank: highestRank,
-            label: level.label,
+            key: level.key,
             score: game.score,
             move_index: game.moveIndex,
           },
@@ -366,15 +367,11 @@ export default function App() {
   async function shareResult() {
     const text = t("app.shareText", {
       score: game.score.toLocaleString(locale),
-      tile: highestLevel.label,
+      tile: tileLabel(t, highestLevel),
     });
 
     try {
-      await sharePayload({
-        title: "gravitU",
-        text,
-        url: window.location.href,
-      });
+      await sharePayload(buildSharePayload(text, import.meta.env.VITE_SHARE_URL));
 
       trackGameEvent({
         name: "share",
@@ -382,7 +379,7 @@ export default function App() {
           outcome: "completed",
           score: game.score,
           highest_rank: highestRank,
-          highest_label: highestLevel.label,
+          highest_key: highestLevel.key,
           status: game.status,
           move_index: game.moveIndex,
         },
@@ -394,7 +391,7 @@ export default function App() {
           outcome: "failed",
           score: game.score,
           highest_rank: highestRank,
-          highest_label: highestLevel.label,
+          highest_key: highestLevel.key,
           status: game.status,
           move_index: game.moveIndex,
         },
@@ -558,7 +555,7 @@ export default function App() {
       <section className="status-panel" aria-live="polite">
         <div>
           <span>{t("app.bestTile")}</span>
-          <strong>{highestLevel.label}</strong>
+          <strong>{tileLabel(t, highestLevel)}</strong>
         </div>
         <button className="ghost-button" type="button" onClick={shareResult}>
           <Share2 size={17} aria-hidden="true" />
@@ -640,12 +637,12 @@ export default function App() {
                 }
                 key={level.key}
               >
-                {level.shortLabel}
+                {tileShortLabel(t, level)}
               </span>
             ))}
           </section>
 
-          <p className="hint">{t("app.hint", { target: targetLevel.label })}</p>
+          <p className="hint">{t("app.hint", { target: tileLabel(t, targetLevel) })}</p>
         </>
       ) : activeView === "collection" ? (
         <CollectionScreen

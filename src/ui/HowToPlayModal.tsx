@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import type { GameConfig, TileLevel } from "../game/types";
+import { tileLabel } from "../i18n/content";
 import { useI18n } from "../i18n/I18nProvider";
 import TutorialStory from "./TutorialStory";
 
@@ -38,7 +39,7 @@ export default function HowToPlayModal({
 
         <div className="help-goal">
           <span>{t("help.goal")}</span>
-          <strong>{t("help.goalValue", { target: targetLevel.label })}</strong>
+          <strong>{t("help.goalValue", { target: tileLabel(t, targetLevel) })}</strong>
         </div>
 
         <button className="button help-modal__button" type="button" onClick={onClose}>

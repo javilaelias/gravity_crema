@@ -10,6 +10,8 @@ import {
   Zap,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { achievementDescription, achievementTitle } from "../i18n/content";
+import { useI18n } from "../i18n/I18nProvider";
 import type { AchievementId, AchievementView } from "../services/localAchievements";
 
 interface AchievementsScreenProps {
@@ -40,12 +42,13 @@ function achievementIcon(id: AchievementId): ReactNode {
 export default function AchievementsScreen({
   achievements,
 }: AchievementsScreenProps) {
+  const { t } = useI18n();
   const unlockedCount = achievements.filter((achievement) => achievement.unlocked).length;
 
   return (
-    <section className="achievements-view" aria-label="Logros locales">
+    <section className="achievements-view" aria-label={t("achievements.label")}>
       <div className="achievements-summary">
-        <span>Logros</span>
+        <span>{t("achievements.title")}</span>
         <strong>
           {unlockedCount} / {achievements.length}
         </strong>
@@ -72,8 +75,8 @@ export default function AchievementsScreen({
               </div>
               <div className="achievement-card__copy">
                 <div>
-                  <h3>{achievement.title}</h3>
-                  <p>{achievement.description}</p>
+                  <h3>{achievementTitle(t, achievement.id)}</h3>
+                  <p>{achievementDescription(t, achievement.id)}</p>
                 </div>
                 <span>
                   {progress} / {achievement.target}

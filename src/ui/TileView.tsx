@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Tile, TileLevel } from "../game/types";
+import { tileLabel, tileShortLabel } from "../i18n/content";
+import { useI18n } from "../i18n/I18nProvider";
 
 interface TileViewProps {
   tile: Tile;
@@ -14,6 +16,7 @@ export default function TileView({
   isFresh,
   boardSize,
 }: TileViewProps) {
+  const { t } = useI18n();
   const gap = 8;
   const tileWidthPercent = 100 / boardSize;
   const style = {
@@ -36,10 +39,10 @@ export default function TileView({
         level.milestone ? "tile--milestone" : ""
       }`}
       style={style}
-      aria-label={`${level.label}, valor ${level.value}`}
+      aria-label={t("tile.aria", { label: tileLabel(t, level), value: level.value })}
     >
       <span className="tile__value">{level.value}</span>
-      <span className="tile__label">{level.shortLabel}</span>
+      <span className="tile__label">{tileShortLabel(t, level)}</span>
     </div>
   );
 }

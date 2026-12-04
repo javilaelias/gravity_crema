@@ -1,6 +1,8 @@
 import { Activity, Flag, Medal, Share2, Trophy, Zap } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import type { TileLevel } from "../game/types";
+import { tileLabel, tileShortLabel } from "../i18n/content";
+import { useI18n } from "../i18n/I18nProvider";
 import type { LocalPlayerStats } from "../services/localStats";
 
 interface StatsScreenProps {
@@ -12,10 +14,6 @@ interface StatCardProps {
   icon: ReactNode;
   label: string;
   value: string;
-}
-
-function formatNumber(value: number): string {
-  return value.toLocaleString("es-PE");
 }
 
 function tileStyle(level: TileLevel): CSSProperties {
@@ -36,53 +34,55 @@ function StatCard({ icon, label, value }: StatCardProps) {
 }
 
 export default function StatsScreen({ bestLevel, stats }: StatsScreenProps) {
+  const { t, locale } = useI18n();
+  const formatNumber = (value: number) => value.toLocaleString(locale);
   const finishedGames = Math.max(stats.gamesFinished, stats.wins + stats.losses);
   const winRate =
     finishedGames > 0 ? Math.round((stats.wins / finishedGames) * 100) : 0;
 
   return (
-    <section className="stats-view" aria-label="Estadisticas locales">
+    <section className="stats-view" aria-label={t("stats.label")}>
       <div className="stats-hero">
         <div className="stats-hero__tile" style={tileStyle(bestLevel)}>
           <span>{bestLevel.value}</span>
-          <strong>{bestLevel.shortLabel}</strong>
+          <strong>{tileShortLabel(t, bestLevel)}</strong>
         </div>
         <div className="stats-hero__content">
-          <span>Mejor ficha</span>
-          <strong>{bestLevel.label}</strong>
-          <p>Record: {formatNumber(stats.bestScore)} pts</p>
+          <span>{t("stats.bestTile")}</span>
+          <strong>{tileLabel(t, bestLevel)}</strong>
+          <p>{t("stats.record", { score: formatNumber(stats.bestScore) })}</p>
         </div>
       </div>
 
       <div className="stats-grid">
         <StatCard
           icon={<Activity size={20} aria-hidden="true" />}
-          label="Partidas"
+          label={t("stats.games")}
           value={formatNumber(stats.gamesPlayed)}
         />
         <StatCard
           icon={<Medal size={20} aria-hidden="true" />}
-          label="Mejor puntaje"
+          label={t("stats.bestScore")}
           value={formatNumber(stats.bestScore)}
         />
         <StatCard
           icon={<Trophy size={20} aria-hidden="true" />}
-          label="Victorias"
+          label={t("stats.wins")}
           value={formatNumber(stats.wins)}
         />
         <StatCard
           icon={<Flag size={20} aria-hidden="true" />}
-          label="Derrotas"
+          label={t("stats.losses")}
           value={formatNumber(stats.losses)}
         />
         <StatCard
           icon={<Share2 size={20} aria-hidden="true" />}
-          label="Shares"
+          label={t("stats.shares")}
           value={formatNumber(stats.shares)}
         />
         <StatCard
           icon={<Zap size={20} aria-hidden="true" />}
-          label="Win rate"
+          label={t("stats.winRate")}
           value={`${winRate}%`}
         />
       </div>

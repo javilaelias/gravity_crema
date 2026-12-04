@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { ArrowLeft, CircleAlert, Sparkles, Trophy } from "lucide-react";
 import type { GameConfig, TileLevel } from "../game/types";
 import type { MessageKey } from "../i18n";
+import { tileLabel, tileShortLabel } from "../i18n/content";
 import { useI18n } from "../i18n/I18nProvider";
 
 interface TutorialStoryProps {
@@ -62,6 +63,7 @@ function TutorialTile({
   rank: number;
   small?: boolean;
 }) {
+  const { t } = useI18n();
   const level = getLevel(config, rank);
 
   return (
@@ -75,7 +77,7 @@ function TutorialTile({
       }
     >
       <b>{level.value}</b>
-      <em>{level.shortLabel}</em>
+      <em>{tileShortLabel(t, level)}</em>
     </span>
   );
 }
@@ -128,8 +130,8 @@ export default function TutorialStory({ config, targetLevel }: TutorialStoryProp
               <strong>{t("tutorial.level", { n: round.level })}</strong>
               <span>
                 {t("tutorial.result", {
-                  from: getLevel(config, round.mergeRanks[0]).label,
-                  to: getLevel(config, round.resultRank).label,
+                  from: tileLabel(t, getLevel(config, round.mergeRanks[0])),
+                  to: tileLabel(t, getLevel(config, round.resultRank)),
                 })}
               </span>
             </div>
@@ -164,7 +166,7 @@ export default function TutorialStory({ config, targetLevel }: TutorialStoryProp
         <div>
           <Trophy size={18} aria-hidden="true" />
           <p>
-            {t("tutorial.winBefore")} <strong>{targetLevel.label}</strong>.
+            {t("tutorial.winBefore")} <strong>{tileLabel(t, targetLevel)}</strong>.
           </p>
         </div>
         <div>

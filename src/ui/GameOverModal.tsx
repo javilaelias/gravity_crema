@@ -1,5 +1,6 @@
 import { Medal, RotateCcw, Share2, Target, Trophy } from "lucide-react";
 import type { GameStatus, TileLevel } from "../game/types";
+import { tileLabel } from "../i18n/content";
 import { useI18n } from "../i18n/I18nProvider";
 
 interface GameOverModalProps {
@@ -49,7 +50,7 @@ export default function GameOverModal({
           </div>
           <div>
             <span>{t("gameOver.bestTile")}</span>
-            <strong>{highestLevel.label}</strong>
+            <strong>{tileLabel(t, highestLevel)}</strong>
           </div>
           <div>
             <span>{t("gameOver.best")}</span>

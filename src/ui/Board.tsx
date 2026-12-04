@@ -1,5 +1,6 @@
 import TileView from "./TileView";
 import type { GameConfig, GameState, TileLevel } from "../game/types";
+import { useI18n } from "../i18n/I18nProvider";
 
 interface BoardProps {
   config: GameConfig;
@@ -21,6 +22,8 @@ export default function Board({
   onPointerDown,
   onPointerUp,
 }: BoardProps) {
+  const { t } = useI18n();
+
   return (
     <div
       className="board"
@@ -28,7 +31,7 @@ export default function Board({
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       role="application"
-      aria-label="Tablero de juego gravitU"
+      aria-label={t("board.label")}
     >
       <div className="board__cells" aria-hidden="true">
         {Array.from({ length: config.boardSize * config.boardSize }, (_, index) => (

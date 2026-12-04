@@ -16,8 +16,7 @@ export type AchievementId =
 
 export interface AchievementDefinition {
   id: AchievementId;
-  title: string;
-  description: string;
+  // Título y descripción viven en i18n (`achievement.<id>.*`, ver src/i18n/content.ts).
   target: number;
 }
 
@@ -42,50 +41,34 @@ interface SavedLocalAchievements {
 export const achievementDefinitions: AchievementDefinition[] = [
   {
     id: "first_match",
-    title: "Primer pitazo",
-    description: "Juega tu primera partida.",
     target: 1,
   },
   {
     id: "first_merge",
-    title: "Primera fusion",
-    description: "Junta dos fichas iguales por primera vez.",
     target: 1,
   },
   {
     id: "rank_capitan",
-    title: "Cinta de capitan",
-    description: "Alcanza la ficha Capitan.",
     target: 6,
   },
   {
     id: "rank_campeon",
-    title: "Noche de copa",
-    description: "Alcanza la ficha Campeon.",
     target: 8,
   },
   {
     id: "rank_eterno",
-    title: "Gloria eterna",
-    description: "Alcanza la ficha Eterno.",
     target: 10,
   },
   {
     id: "first_win",
-    title: "Partido ganado",
-    description: "Completa una partida llegando al objetivo.",
     target: 1,
   },
   {
     id: "first_share",
-    title: "Voz de tribuna",
-    description: "Comparte un resultado.",
     target: 1,
   },
   {
     id: "ten_matches",
-    title: "Decima fecha",
-    description: "Juega 10 partidas.",
     target: 10,
   },
 ];

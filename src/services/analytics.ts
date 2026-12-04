@@ -31,7 +31,7 @@ interface AnalyticsEventPayloads {
   };
   milestone: {
     rank: number;
-    label: string;
+    key: string;
     score: number;
     move_index: number;
   };
@@ -46,7 +46,7 @@ interface AnalyticsEventPayloads {
     outcome: "completed" | "failed";
     score: number;
     highest_rank: number;
-    highest_label: string;
+    highest_key: string;
     status: GameStatus;
     move_index: number;
   };
