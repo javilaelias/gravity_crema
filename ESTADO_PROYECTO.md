@@ -36,7 +36,7 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 - **Java:** `.tools/jdk21` puede faltar en otro equipo; configurar Java 21 a mano.
 - **Emulador:** usar solo `GravityCrema_API35_CI`; las imágenes con Google Play o 16 KB page-size dieron ANR/crashes de WebView.
 - **Smoke Android:** `scripts/android-smoke-test.mjs` toca coordenadas fijas (líneas 411-437); se rompe si cambia la barra superior.
-- **Service worker:** sirve cache-first los archivos sin hash y guarda toda navegación como `/index.html`; el shell solo se guarda en `/` o `/index.html` (G6); subir `CACHE_NAME` al cambiar archivos sin hash.
+- **Service worker:** sirve cache-first los archivos sin hash; el shell solo se guarda en `/` o `/index.html` (G6); subir `CACHE_NAME` al cambiar archivos sin hash.
 - **Compartir:** en Android manda `https://localhost/` (`App.tsx:358`); se corrige en G2 con `VITE_SHARE_URL`.
 - **Build QA:** `npm run build:qa` habilita el Game Over forzado; el `dist/` normal debe quedar limpio de `qa_force_game_over` y `VITE_ENABLE_QA_HOOKS`.
 - **`qa/`:** hay logcat, ANR, XML y PNG sueltos versionados; se limpian en G8.
