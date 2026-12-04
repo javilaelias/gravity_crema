@@ -72,7 +72,7 @@
       Aceptación: app entera en EN sin restos en ES (4 vistas + onboarding + game over); texto compartido en
       el idioma activo y sin `localhost`; stats y logros previos siguen leyéndose; tests de paridad y de `share`.
       QA: juvinqa APROBADO
-- [ ] G3: tema claro/oscuro — tokens por `[data-theme]`, colores de ficha por tema, preferencia `theme`, toggle Sistema/Claro/Oscuro (Ajustes + barra), anti-parpadeo, `theme-color`/`color-scheme`/`StatusBar`. Riesgo: mecánico.
+- [x] G3: tema claro/oscuro — tokens por `[data-theme]`, colores de ficha por tema, preferencia `theme`, toggle Sistema/Claro/Oscuro (Ajustes + barra), anti-parpadeo, `theme-color`/`color-scheme`/`StatusBar`. Riesgo: mecánico. - cerrado 2026-12-04: G3 tema Sistema/Claro/Oscuro (tokens `[data-theme]`, fichas `data-tile`, anti-parpadeo, theme-color/StatusBar), AA medido en 12 fichas y ambos temas; cambio archivado `2026-12-04-g3-tema-claro-oscuro`.
       Wiring: tokens actuales en `:root` de `src/style.css:1-12`. Las fichas reciben el color inline desde el
       JSON (`TileView.tsx:20-21`, `level.color`/`level.textColor`): pasar a `data-tile={level.key}` + tokens
       `--tile-<key>-bg/-fg` por tema. Función `applyTheme` que actualiza `data-theme`, `meta[name=theme-color]`
@@ -84,6 +84,7 @@
       Aceptación: default = sistema; toggle prevalece y persiste; sin parpadeo al recargar en oscuro;
       contraste AA en las 12 fichas y en ambos temas (medido y citado); capturas 360/412 px de juego y
       colección en ambos temas.
+      QA: juvinqa APROBADO
 - [ ] G4: movimiento y reduce-motion — transiciones en modales/pestañas/toasts, feedback `:active` donde falte, splash y loader correctos con reduce-motion. Riesgo: mecánico.
       Wiring: la regla global de `src/style.css:1554-1560` solo fuerza `animation-duration: 1ms`; no cubre
       `transition` (`:379`, `:1189`, `:1202`) y deja el loader `splash-load` (`:128`, 980 ms infinito)
