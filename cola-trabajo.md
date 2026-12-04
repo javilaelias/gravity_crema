@@ -58,7 +58,7 @@
       con `localStorage` vacío aunque el navegador sea inglés; preferencias antiguas cargan; test de paridad de
       claves ES/EN; `qa:visual:mobile` corre; typecheck+test+build verdes.
       QA: juvinqa APROBADO
-- [ ] G2: i18n del resto — CollectionScreen, StatsScreen, AchievementsScreen/Toast, `localAchievements.ts`, fichas (labels por `key`), texto de compartir, `Intl` según idioma en todos los `toLocaleString`, fix `VITE_SHARE_URL`. Riesgo: mecánico.
+- [x] G2: i18n del resto — CollectionScreen, StatsScreen, AchievementsScreen/Toast, `localAchievements.ts`, fichas (labels por `key`), texto de compartir, `Intl` según idioma en todos los `toLocaleString`, fix `VITE_SHARE_URL`. Riesgo: mecánico. - cerrado 2026-12-04: G2 i18n de Álbum/Stats/Logros/toast/fichas por key (glosario EN en design.md), Intl según idioma, analytics con key, compartir con VITE_SHARE_URL (sin URL si falta) y .env.example; manifest y meta description quedan en ES.
       Wiring: `toLocaleString("es-PE")` fijo en `App.tsx:352,510,514`, `GameOverModal.tsx:47,55` y
       `StatsScreen.tsx:18`. Labels de fichas hoy en `src/content/onceCremaSafe.json` (`label`, `shortLabel`):
       pasan a claves i18n por `key`; glosario EN de las 12 fichas en el `design.md` del cambio (no traducción
@@ -71,6 +71,7 @@
       en el cierre.
       Aceptación: app entera en EN sin restos en ES (4 vistas + onboarding + game over); texto compartido en
       el idioma activo y sin `localhost`; stats y logros previos siguen leyéndose; tests de paridad y de `share`.
+      QA: juvinqa APROBADO
 - [ ] G3: tema claro/oscuro — tokens por `[data-theme]`, colores de ficha por tema, preferencia `theme`, toggle Sistema/Claro/Oscuro (Ajustes + barra), anti-parpadeo, `theme-color`/`color-scheme`/`StatusBar`. Riesgo: mecánico.
       Wiring: tokens actuales en `:root` de `src/style.css:1-12`. Las fichas reciben el color inline desde el
       JSON (`TileView.tsx:20-21`, `level.color`/`level.textColor`): pasar a `data-tile={level.key}` + tokens
