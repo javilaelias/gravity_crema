@@ -9,6 +9,7 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 - **En curso:** plan a v1.0.0 en `cola-trabajo.md` (pre-aprobado: `openspec/changes/plan-v1-0-0/concilio.md`). G1 hecho: i18n ES/EN (`src/i18n/`, selector en barra y Ajustes); detalle en `openspec/changes/archive/2026-12-04-g1-i18n-base`.
 - G2 hecho: i18n de Álbum/Stats/Logros/fichas, compartir con `VITE_SHARE_URL`; detalle en `openspec/changes/archive/2026-12-04-g2-i18n-resto`.
 - G3 hecho: tema Sistema/Claro/Oscuro por tokens `[data-theme]` y fichas `data-tile`, AA medido; detalle en `openspec/changes/archive/2026-12-04-g3-tema-claro-oscuro`.
+- G4 hecho: movimiento < 300 ms, `:active` y reduce-motion (transiciones y loader); detalle en `openspec/changes/archive/2026-12-04-g4-movimiento-reduce-motion`.
 - **Familia:** sigue APARTE de CremayGuinda en v1.0.0; login y ranking único se harán después en CremayGuinda (ítem G7 solo documenta el enganche).
 
 ## Stack e infraestructura
