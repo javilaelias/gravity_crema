@@ -138,11 +138,12 @@
       `node scripts/qa-visual-mobile.mjs` → "40 capturas en qa/mobile-visual; desbordes: 0"
       `git ls-files qa` → qa/README.md, qa/g5-marca/sheet.mjs, qa/g5-marca/splash.mjs
       `npm run test` → Tests 85 passed (85)
-- [ ] G9: ficha de tienda — `docs/PLAY-STORE.md` ES/EN: título, descripciones corta/larga, categoría, clasificación, "Seguridad de los datos" (coherente con G6); capturas y gráficos en `store/`. Riesgo: pequeño — docs y assets generados.
+- [x] G9: ficha de tienda — `docs/PLAY-STORE.md` ES/EN: título, descripciones corta/larga, categoría, clasificación, "Seguridad de los datos" (coherente con G6); capturas y gráficos en `store/`. Riesgo: pequeño — docs y assets generados. - cerrado 2026-12-04: G9 ficha de tienda — `docs/PLAY-STORE.md` ES/EN borrador (título 25/24 de 30, corta 73/73 de 80, larga ≤ 962 de 4000; categoría, IARC previsto, Data safety coherente con G6) y `store/` con 16 capturas 1080×1920, icono 512 y gráfico 1024×500 RGB (`npm run store:assets`). Riesgo: pequeño.
       Assets: capturas 1080×1920 por Playwright en ES y EN (claro/oscuro), icono 512 y gráfico 1024×500.
       Textos BORRADOR hasta M3.
       Aceptación: textos dentro de límites de Play (30/80/4000) con conteo citado; ≥ 4 capturas por idioma;
       nada menciona al club.
+      QA: juvinqa APROBADO
 - [ ] G10: v1.0.0 Android — `versionName 1.0.0`/`versionCode 3` (`android/app/build.gradle:18-19`, hoy `0.1.0`/`2`), `package.json` 1.0.0, `android:sync`, `android:debug`, `android:smoke` (`build:qa`, AVD `GravityCrema_API35_CI`). Riesgo: mecánico.
       Validar y, si hace falta, recalibrar las coordenadas de `scripts/android-smoke-test.mjs:411-437` tras
       los cambios de barra de G1/G3. El smoke en EN cambia el idioma tocando el selector (sin hook QA nuevo
