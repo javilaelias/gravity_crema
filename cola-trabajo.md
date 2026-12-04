@@ -85,13 +85,14 @@
       contraste AA en las 12 fichas y en ambos temas (medido y citado); capturas 360/412 px de juego y
       colección en ambos temas.
       QA: juvinqa APROBADO
-- [ ] G4: movimiento y reduce-motion — transiciones en modales/pestañas/toasts, feedback `:active` donde falte, splash y loader correctos con reduce-motion. Riesgo: mecánico.
+- [x] G4: movimiento y reduce-motion — transiciones en modales/pestañas/toasts, feedback `:active` donde falte, splash y loader correctos con reduce-motion. Riesgo: mecánico. - cerrado 2026-12-04: G4 movimiento y reduce-motion — modales (fondo 160 ms, panel 200 ms), pestañas 150 ms, `:active` scale 0.97; reduce-motion corta transition, repeticiones, escala y loader (barra fija); swipe intacto (115 ms); test `src/ui/motion.test.ts`. Riesgo: mecánico.
       Wiring: la regla global de `src/style.css:1554-1560` solo fuerza `animation-duration: 1ms`; no cubre
       `transition` (`:379`, `:1189`, `:1202`) y deja el loader `splash-load` (`:128`, 980 ms infinito)
       parpadeando. Revisar `pop-in`, `toast-in`, `splash-in`. Skill `emil-design-eng`. Nada decorativo ni en
       acciones repetidas (el swipe no se anima de más).
       Aceptación: tabla de transiciones con duración (todas < 300 ms, modal ≤ 500); con reduce-motion emulado
       sin desplazamiento ni escala y sin parpadeo del loader; el swipe responde sin retraso.
+      QA: juvinqa APROBADO
 - [ ] G5: marca final — icono (any + maskable) y splash finales en vector, regenerar iconos web/PWA/Android (`npm run android:assets`), `AppSplash` con la marca final (adapta al tema), favicon y manifest. Riesgo: novedoso — dirección visual nueva.
       Wiring: el "gU" temporal está en `public/favicon.svg`, `public/icons/app-icon.svg`,
       `public/icons/maskable-icon.svg` y `AppSplash` (`src/ui/App.tsx:54-58`); `scripts/generate-android-assets.mjs`
