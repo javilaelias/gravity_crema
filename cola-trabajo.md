@@ -164,7 +164,7 @@
 
 ## Lanzador (run.bat)
 
-- [ ] Lanzador run.bat: `run.bat` en la raiz que levanta la app completa: BD (docker compose, espera
+- [x] Lanzador run.bat: `run.bat` en la raiz que levanta la app completa: BD (docker compose, espera - cerrado 2026-12-04: run.bat llama a LEVANTAR_WEB.bat en su ventana, espera el 5173 y abre el navegador; .gitattributes LF y CERO -Validate con throw; casillas de release en ESTADO
       a que este sana), backend y frontend, cada uno en su ventana, y abre el navegador; solo las
       piezas que existan. Si ya hay un lanzador que lo hace (`run_project.bat`, `levantar.bat`...),
       `run.bat` solo lo llama. Sin nada que levantar en la PC (app solo movil): lanza lo que exista
@@ -174,6 +174,10 @@
       Evidencia: correrlo, citar las URLs que respondieron (o lo que se vio) y detener despues solo
       lo que levanto la prueba.
       Aquí: no hay BD ni backend; ya existe `LEVANTAR_WEB.bat` (Vite en `http://127.0.0.1:5173`), así que `run.bat` solo lo llama.
+      QA: juvinqa APROBADO
+      cmd /c run.bat → "Listo: http://127.0.0.1:5173", HTTP 200 <title>gravitU
+      2ª corrida → "El puerto 5173 ya esta en uso", exit 0; taskkill /T solo del árbol LEVANTAR_WEB → puerto libre
+      CERO.ps1 -Validate -NoWeb en clon limpio → npm ci, 85/85 tests, build, exit 0
 
 ## Notas de cierre
 
