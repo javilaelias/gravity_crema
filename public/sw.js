@@ -1,7 +1,8 @@
-const CACHE_NAME = "gravity-crema-v2";
+const CACHE_NAME = "gravity-crema-v3";
 const APP_SHELL = [
   "/",
   "/index.html",
+  "/privacy.html",
   "/manifest.webmanifest",
   "/favicon.svg",
   "/icons/app-icon.svg",
@@ -46,14 +47,22 @@ self.addEventListener("fetch", (event) => {
   const requestUrl = new URL(request.url);
 
   if (request.mode === "navigate") {
+    // Solo la app (`/` o `/index.html`) es el shell offline; otras páginas (`/privacy.html`)
+    // se guardan con su propia ruta para no pisarlo.
+    const isShell = requestUrl.pathname === "/" || requestUrl.pathname === "/index.html";
+    const cacheKey = isShell ? "/index.html" : requestUrl.pathname;
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("/index.html", copy));
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
+          }
           return response;
         })
-        .catch(() => caches.match("/index.html")),
+        .catch(() =>
+          caches.match(cacheKey).then((cached) => cached || caches.match("/index.html")),
+        ),
     );
     return;
   }

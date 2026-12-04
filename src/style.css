@@ -1355,6 +1355,50 @@ h2 {
   background: var(--burgundy-deep);
 }
 
+.settings-privacy {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.setting-row--stacked {
+  grid-template-columns: 28px minmax(0, 1fr);
+}
+
+.settings-privacy a.button {
+  text-decoration: none;
+}
+
+.settings-erase-confirm {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(255, 248, 232, 0.24);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.settings-erase-confirm p {
+  color: var(--cream-strong);
+  font-size: 0.9rem;
+}
+
+.settings-erase-confirm__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.settings-erase-confirm .button--danger {
+  color: #fff8e8;
+  background: #b3261e;
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
 .settings-actions {
   display: grid;
   gap: 8px;

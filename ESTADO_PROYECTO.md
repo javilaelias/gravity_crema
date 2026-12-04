@@ -11,13 +11,14 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 - G3 hecho: tema Sistema/Claro/Oscuro por tokens `[data-theme]` y fichas `data-tile`, AA medido; detalle en `openspec/changes/archive/2026-12-04-g3-tema-claro-oscuro`.
 - G4 hecho: movimiento < 300 ms, `:active` y reduce-motion (transiciones y loader); detalle en `openspec/changes/archive/2026-12-04-g4-movimiento-reduce-motion`.
 - G5 hecho: marca sin letras (pelota sobre fichas), splash por tema, iconos y splash nativo regenerados, SW v2; detalle en `openspec/changes/archive/2026-12-04-g5-marca-final`.
+- G6 hecho: política ES/EN borrador (`docs/PRIVACY.md`, `privacy.html`), Borrar mis datos, SW v3; detalle en `openspec/changes/archive/2026-12-04-g6-privacidad-datos`.
 - **Familia:** sigue APARTE de CremayGuinda en v1.0.0; login y ranking único se harán después en CremayGuinda (ítem G7 solo documenta el enganche).
 
 ## Stack e infraestructura
 
 - Vite 6 + React 18 + TypeScript; motor propio en `src/game` (con tests); UI en `src/ui`; servicios en `src/services`.
 - Solo `localStorage` (claves `gravity-crema-save-v1`, `-onboarding-v3`, `-preferences-v1`, `-local-stats-v1`, `-local-achievements-v1`). Sin backend, red, cuentas ni analytics externo.
-- PWA: `public/manifest.webmanifest` + `public/sw.js` (caché `gravity-crema-v2`; no se registra en nativo ni en dev).
+- PWA: `public/manifest.webmanifest` + `public/sw.js` (caché `gravity-crema-v3`; no se registra en nativo ni en dev).
 - Android: Capacitor 7, appId `com.gravitycrema.oncecrema`, minSdk 23, compile/target 35; plugins haptics, share, splash-screen, status-bar.
 - Repo: `https://github.com/javilaelias/gravity_crema` (rama `master`).
 
@@ -35,7 +36,7 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 - **Java:** `.tools/jdk21` puede faltar en otro equipo; configurar Java 21 a mano.
 - **Emulador:** usar solo `GravityCrema_API35_CI`; las imágenes con Google Play o 16 KB page-size dieron ANR/crashes de WebView.
 - **Smoke Android:** `scripts/android-smoke-test.mjs` toca coordenadas fijas (líneas 411-437); se rompe si cambia la barra superior.
-- **Service worker:** sirve cache-first los archivos sin hash y guarda toda navegación como `/index.html`; hay que subir `CACHE_NAME` al cambiar iconos y acotar el caché del shell al añadir `privacy.html`.
+- **Service worker:** sirve cache-first los archivos sin hash y guarda toda navegación como `/index.html`; el shell solo se guarda en `/` o `/index.html` (G6); subir `CACHE_NAME` al cambiar archivos sin hash.
 - **Compartir:** en Android manda `https://localhost/` (`App.tsx:358`); se corrige en G2 con `VITE_SHARE_URL`.
 - **Build QA:** `npm run build:qa` habilita el Game Over forzado; el `dist/` normal debe quedar limpio de `qa_force_game_over` y `VITE_ENABLE_QA_HOOKS`.
 - **`qa/`:** hay logcat, ANR, XML y PNG sueltos versionados; se limpian en G8.

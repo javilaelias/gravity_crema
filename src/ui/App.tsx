@@ -58,6 +58,7 @@ import GameOverModal from "./GameOverModal";
 import HowToPlayModal from "./HowToPlayModal";
 import OnboardingOverlay from "./OnboardingOverlay";
 import SettingsModal from "./SettingsModal";
+import { eraseAllDataAndReload } from "../services/dataReset";
 import StatsScreen from "./StatsScreen";
 
 const config = configData as GameConfig;
@@ -726,6 +727,7 @@ export default function App() {
           onChange={updatePreferences}
           onClose={() => setShowSettings(false)}
           onReplayTutorial={replayTutorial}
+          onEraseData={() => void eraseAllDataAndReload()}
         />
       ) : null}
 
