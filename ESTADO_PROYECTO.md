@@ -54,3 +54,7 @@ Ver `cola-trabajo.md` y `PENDIENTES-USUARIO.md` (M1–M4 manuales). Fuera de alc
 - [x] CERO.ps1/CERO.sh ejecutado desde cero
 - [ ] migraciones aplicadas sobre BD vacía — N/A: sin BD (solo localStorage)
 - [ ] .env.example reconciliado con .env — N/A: sin .env (solo `VITE_SHARE_URL` opcional en .env.local, no secreta)
+
+## Cierres de rollout
+
+- 2026-12-04 cierre del lote: CIERRE PENDIENTE: falta mv.json en la raiz del repo
