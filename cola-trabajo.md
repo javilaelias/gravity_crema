@@ -156,6 +156,7 @@
 - [ ] M1 [manual]: firmar el AAB v1.0.0 — decidido 2026-12-03: la keystore original no existe y nunca se publicó; crear una nueva con `npm run android:release-key`, respaldarla fuera del repo (y en Drive); `npm run android:bundle` + `jarsigner -verify`. Provisional: v1.0.0 cierra con el APK debug.
       ⏸ bloqueado 2026-12-04 #2e421d: [humano] crear keystore con npm run android:release-key, respaldarla en Drive, luego android:bundle + jarsigner -verify
 - [ ] M2 [manual]: probar la APK en teléfono físico (swipe, compartir, vibración, ES/EN, tema, reduce-motion del sistema).
+      ⏸ bloqueado 2026-12-04 #069386: [humano] probar la APK debug v1.0.0 en un teléfono físico (swipe, compartir, vibración, ES/EN, tema, reduce-motion) y marcar M2 o reportar fallos
 - [ ] M3 [manual]: revisar la política, definir titular y correo (reemplaza `CONTACTO_PENDIENTE`) y publicarla en URL pública (Play la exige). Provisional: `privacy.html` dentro de la app.
 - [ ] M4 [manual]: aprobar o reemplazar icono y splash de G5 (`public/icons/app-icon.svg`, `maskable-icon.svg`, luego `npm run android:assets`).
 
