@@ -1,4 +1,4 @@
-const CACHE_NAME = "gravity-crema-v1";
+const CACHE_NAME = "gravity-crema-v2";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -13,7 +13,10 @@ const APP_SHELL = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)),
+    caches
+      .open(CACHE_NAME)
+      // "reload": the shell URLs have no hash, so skip the HTTP cache or v2 could store the old icons.
+      .then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: "reload" })))),
   );
   self.skipWaiting();
 });

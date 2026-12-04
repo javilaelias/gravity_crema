@@ -52,6 +52,7 @@ import { buildI18nValue, I18nProvider, useI18n } from "../i18n/I18nProvider";
 import AchievementToast from "./AchievementToast";
 import AchievementsScreen from "./AchievementsScreen";
 import Board from "./Board";
+import BrandMark from "./BrandMark";
 import CollectionScreen from "./CollectionScreen";
 import GameOverModal from "./GameOverModal";
 import HowToPlayModal from "./HowToPlayModal";
@@ -70,9 +71,7 @@ function AppSplash() {
 
   return (
     <section className="app-splash" role="status" aria-label={t("app.splash.label")}>
-      <div className="app-splash__mark" aria-hidden="true">
-        gU
-      </div>
+      <BrandMark className="app-splash__mark" />
       <div className="app-splash__copy">
         <span>{t("app.splash.eyebrow")}</span>
         <strong>gravitU</strong>

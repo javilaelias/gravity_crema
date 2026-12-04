@@ -10,13 +10,14 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 - G2 hecho: i18n de Álbum/Stats/Logros/fichas, compartir con `VITE_SHARE_URL`; detalle en `openspec/changes/archive/2026-12-04-g2-i18n-resto`.
 - G3 hecho: tema Sistema/Claro/Oscuro por tokens `[data-theme]` y fichas `data-tile`, AA medido; detalle en `openspec/changes/archive/2026-12-04-g3-tema-claro-oscuro`.
 - G4 hecho: movimiento < 300 ms, `:active` y reduce-motion (transiciones y loader); detalle en `openspec/changes/archive/2026-12-04-g4-movimiento-reduce-motion`.
+- G5 hecho: marca sin letras (pelota sobre fichas), splash por tema, iconos y splash nativo regenerados, SW v2; detalle en `openspec/changes/archive/2026-12-04-g5-marca-final`.
 - **Familia:** sigue APARTE de CremayGuinda en v1.0.0; login y ranking único se harán después en CremayGuinda (ítem G7 solo documenta el enganche).
 
 ## Stack e infraestructura
 
 - Vite 6 + React 18 + TypeScript; motor propio en `src/game` (con tests); UI en `src/ui`; servicios en `src/services`.
 - Solo `localStorage` (claves `gravity-crema-save-v1`, `-onboarding-v3`, `-preferences-v1`, `-local-stats-v1`, `-local-achievements-v1`). Sin backend, red, cuentas ni analytics externo.
-- PWA: `public/manifest.webmanifest` + `public/sw.js` (caché `gravity-crema-v1`; no se registra en nativo ni en dev).
+- PWA: `public/manifest.webmanifest` + `public/sw.js` (caché `gravity-crema-v2`; no se registra en nativo ni en dev).
 - Android: Capacitor 7, appId `com.gravitycrema.oncecrema`, minSdk 23, compile/target 35; plugins haptics, share, splash-screen, status-bar.
 - Repo: `https://github.com/javilaelias/gravity_crema` (rama `master`).
 
