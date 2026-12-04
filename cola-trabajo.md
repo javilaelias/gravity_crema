@@ -158,6 +158,7 @@
 - [ ] M2 [manual]: probar la APK en teléfono físico (swipe, compartir, vibración, ES/EN, tema, reduce-motion del sistema).
       ⏸ bloqueado 2026-12-04 #069386: [humano] probar la APK debug v1.0.0 en un teléfono físico (swipe, compartir, vibración, ES/EN, tema, reduce-motion) y marcar M2 o reportar fallos
 - [ ] M3 [manual]: revisar la política, definir titular y correo (reemplaza `CONTACTO_PENDIENTE`) y publicarla en URL pública (Play la exige). Provisional: `privacy.html` dentro de la app.
+      ⏸ bloqueado 2026-12-04 #aab286: [humano] definir titular y correo de contacto y publicar privacy.html en una URL pública
 - [ ] M4 [manual]: aprobar o reemplazar icono y splash de G5 (`public/icons/app-icon.svg`, `maskable-icon.svg`, luego `npm run android:assets`).
 
 ## Lanzador (run.bat)
