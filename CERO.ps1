@@ -166,9 +166,10 @@ npm run
 
 if ($Validate) {
   Write-Section "Validacion"
-  npm run typecheck
-  npm run test
-  npm run build
+  foreach ($step in @("typecheck", "test", "build")) {
+    npm run $step
+    if ($LASTEXITCODE -ne 0) { throw "Validacion fallida en npm run $step (codigo $LASTEXITCODE)." }
+  }
 }
 
 if ($AndroidDebug) {

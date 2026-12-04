@@ -15,6 +15,7 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 - G7 hecho: enganche futuro a CremayGuinda solo documentado (`docs/INTEGRACION-CREMAYGUINDA.md`); sigue APARTE en v1.0.0; detalle en `openspec/changes/archive/2026-12-04-g7-integracion-cremayguinda`.
 - G9 hecho: ficha Play ES/EN borrador (`docs/PLAY-STORE.md`), assets en `store/` (`npm run store:assets`); detalle en `openspec/changes/archive/2026-12-04-g9-ficha-tienda`.
 - G10 hecho: v1.0.0, APK debug y smoke Android ES/EN (selector de idioma, `adb -s emulator-*`); detalle en `openspec/changes/archive/2026-12-04-g10-v1-android`.
+- Lanzador `run.bat` (llama a `LEVANTAR_WEB.bat`) y `.gitattributes` LF; detalle en `openspec/changes/archive/2026-12-04-run-bat-lanzador`.
 
 ## Stack e infraestructura
 
@@ -26,7 +27,7 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 
 ## Comandos
 
-- Web: `LEVANTAR_WEB.bat` (Vite en `http://127.0.0.1:5173`) o `npm run dev`.
+- Web: `run.bat` o `LEVANTAR_WEB.bat` (Vite en `http://127.0.0.1:5173`) o `npm run dev`.
 - Verificación: `npm run typecheck`, `npm run test` (Vitest, entorno node), `npm run build`.
 - QA visual: `npm run build && npm run qa:visual:mobile` (es/en × tema × 360/412, falla si hay desbordes; detalle en `archive/2026-12-04-g8-portabilidad-qa-visual`).
 - Android: `npm run android:assets`, `android:sync`, `android:debug`, `android:smoke`, `android:setup-avd` (AVD `GravityCrema_API35_CI`, AOSP API 35 sin Google Play), `android:bundle` (requiere keystore).
@@ -46,4 +47,10 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 
 ## Pendientes
 
-Ver `cola-trabajo.md` (G1–G10, M1–M4 manuales, lanzador `run.bat`). Fuera de alcance de v1.0.0: AdMob, analytics externo, ranking/backend, iOS, subir a Play, temas de otros equipos.
+Ver `cola-trabajo.md` y `PENDIENTES-USUARIO.md` (M1–M4 manuales). Fuera de alcance de v1.0.0: AdMob, analytics externo, ranking/backend, iOS, subir a Play, temas de otros equipos.
+
+## Cierre de lote (JuvinRelease)
+
+- [x] CERO.ps1/CERO.sh ejecutado desde cero
+- [ ] migraciones aplicadas sobre BD vacía — N/A: sin BD (solo localStorage)
+- [ ] .env.example reconciliado con .env — N/A: sin .env (solo `VITE_SHARE_URL` opcional en .env.local, no secreta)
