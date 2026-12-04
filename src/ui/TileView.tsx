@@ -20,8 +20,6 @@ export default function TileView({
   const gap = 8;
   const tileWidthPercent = 100 / boardSize;
   const style = {
-    "--tile-bg": level.color,
-    "--tile-color": level.textColor,
     "--tile-size": `calc(${tileWidthPercent}% - ${
       ((boardSize - 1) * gap) / boardSize
     }px)`,
@@ -39,6 +37,7 @@ export default function TileView({
         level.milestone ? "tile--milestone" : ""
       }`}
       style={style}
+      data-tile={level.key}
       aria-label={t("tile.aria", { label: tileLabel(t, level), value: level.value })}
     >
       <span className="tile__value">{level.value}</span>

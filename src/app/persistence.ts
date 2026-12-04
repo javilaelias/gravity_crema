@@ -1,5 +1,6 @@
 import type { GameState } from "../game/types";
 import { defaultLanguage, isLanguage, type Language } from "../i18n";
+import { defaultThemePreference, isThemePreference, type ThemePreference } from "../theme";
 
 const SAVE_KEY = "gravity-crema-save-v1";
 const ONBOARDING_KEY = "gravity-crema-onboarding-v3";
@@ -22,12 +23,14 @@ export interface UserPreferences {
   soundEnabled: boolean;
   hapticsEnabled: boolean;
   language: Language;
+  theme: ThemePreference;
 }
 
 const defaultPreferences: Readonly<UserPreferences> = Object.freeze({
   soundEnabled: true,
   hapticsEnabled: true,
   language: defaultLanguage,
+  theme: defaultThemePreference,
 });
 
 export function getDefaultPreferences(): UserPreferences {
@@ -106,6 +109,9 @@ export function loadPreferences(
       language: isLanguage(preferences.language)
         ? preferences.language
         : defaultPreferences.language,
+      theme: isThemePreference(preferences.theme)
+        ? preferences.theme
+        : defaultPreferences.theme,
     };
   } catch {
     return getDefaultPreferences();

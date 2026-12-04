@@ -22,6 +22,7 @@ describe("preferencias", () => {
       soundEnabled: true,
       hapticsEnabled: true,
       language: "es",
+      theme: "system",
     });
   });
 
@@ -33,6 +34,7 @@ describe("preferencias", () => {
       soundEnabled: false,
       hapticsEnabled: true,
       language: "es",
+      theme: "system",
     });
   });
 
@@ -47,11 +49,15 @@ describe("preferencias", () => {
 
   it("persiste y recarga el inglés", () => {
     const storage = memoryStorage();
-    persistPreferences({ soundEnabled: true, hapticsEnabled: false, language: "en" }, storage);
+    persistPreferences(
+      { soundEnabled: true, hapticsEnabled: false, language: "en", theme: "dark" },
+      storage,
+    );
     expect(loadPreferences(storage)).toEqual({
       soundEnabled: true,
       hapticsEnabled: false,
       language: "en",
+      theme: "dark",
     });
   });
 
@@ -63,9 +69,20 @@ describe("preferencias", () => {
       soundEnabled: true,
       hapticsEnabled: true,
       language: "es",
+      theme: "system",
     });
     expect(loadPreferences(memoryStorage({ [PREFERENCES_STORAGE_ID]: "{bad" }))).not.toBe(
       loadPreferences(memoryStorage({ [PREFERENCES_STORAGE_ID]: "{bad" })),
     );
+  });
+
+  it("el tema falta o está corrupto: cae a sistema; uno válido persiste", () => {
+    const corrupt = memoryStorage({
+      [PREFERENCES_STORAGE_ID]: JSON.stringify({ language: "en", theme: "sepia" }),
+    });
+    expect(loadPreferences(corrupt)).toMatchObject({ language: "en", theme: "system" });
+    const storage = memoryStorage();
+    persistPreferences({ ...loadPreferences(storage), theme: "light" }, storage);
+    expect(loadPreferences(storage).theme).toBe("light");
   });
 });

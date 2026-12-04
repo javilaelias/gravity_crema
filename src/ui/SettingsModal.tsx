@@ -1,7 +1,8 @@
-import { Languages, RotateCcw, Smartphone, Volume2, X } from "lucide-react";
+import { Languages, Palette, RotateCcw, Smartphone, Volume2, X } from "lucide-react";
 import type { UserPreferences } from "../app/persistence";
 import { languages } from "../i18n";
 import { useI18n } from "../i18n/I18nProvider";
+import { themePreferences } from "../theme";
 
 interface SettingsModalProps {
   preferences: UserPreferences;
@@ -66,6 +67,34 @@ export default function SettingsModal({
                   onClick={() => onChange({ ...preferences, language })}
                 >
                   {t(`language.name.${language}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="setting-row">
+            <Palette size={22} aria-hidden="true" />
+            <div>
+              <strong id="settings-theme-label">{t("theme.label")}</strong>
+              <p>{t("theme.hint")}</p>
+            </div>
+            <div
+              className="setting-segmented"
+              role="radiogroup"
+              aria-labelledby="settings-theme-label"
+              data-testid="settings-theme"
+            >
+              {themePreferences.map((theme) => (
+                <button
+                  key={theme}
+                  type="button"
+                  role="radio"
+                  aria-checked={preferences.theme === theme}
+                  className={preferences.theme === theme ? "is-active" : ""}
+                  data-testid={`settings-theme-${theme}`}
+                  onClick={() => onChange({ ...preferences, theme })}
+                >
+                  {t(`theme.name.${theme}`)}
                 </button>
               ))}
             </div>

@@ -5,9 +5,12 @@ import {
   Download,
   Grid2X2,
   HelpCircle,
+  Monitor,
+  Moon,
   RotateCcw,
   Settings,
   Share2,
+  Sun,
   Trophy,
 } from "lucide-react";
 import {
@@ -33,9 +36,17 @@ import {
   type AchievementView,
 } from "../services/localAchievements";
 import { loadLocalStats, subscribeLocalStats } from "../services/localStats";
+import { syncNativeStatusBar } from "../services/nativeChrome";
 import { isStandaloneDisplay, type InstallPromptEvent } from "../services/pwa";
 import { buildSharePayload, sharePayload } from "../services/share";
 import { languages, type Language } from "../i18n";
+import {
+  applyTheme,
+  DARK_SCHEME_QUERY,
+  nextThemePreference,
+  resolveTheme,
+  type ThemePreference,
+} from "../theme";
 import { tileLabel, tileShortLabel } from "../i18n/content";
 import { buildI18nValue, I18nProvider, useI18n } from "../i18n/I18nProvider";
 import AchievementToast from "./AchievementToast";
@@ -145,6 +156,7 @@ export default function App() {
   const { t, locale } = i18n;
   const nextLanguage: Language =
     languages[(languages.indexOf(preferences.language) + 1) % languages.length];
+  const nextTheme = nextThemePreference(preferences.theme);
   const presentedStatus =
     qaHooksEnabled && qaForcedStatus ? qaForcedStatus : game.status;
 
@@ -167,6 +179,22 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = preferences.language;
   }, [preferences.language]);
+
+  useEffect(() => {
+    const media = window.matchMedia?.(DARK_SCHEME_QUERY);
+    const sync = () => {
+      const theme = resolveTheme(preferences.theme, media?.matches ?? false);
+      applyTheme(theme);
+      void syncNativeStatusBar(theme);
+    };
+
+    sync();
+    if (preferences.theme !== "system" || !media) {
+      return undefined;
+    }
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, [preferences.theme]);
 
   useEffect(() => subscribeLocalStats(setLocalStats), []);
 
@@ -486,6 +514,18 @@ export default function App() {
         </div>
         <div className="topbar-actions">
           <button
+            className="icon-button icon-button--soft"
+            type="button"
+            onClick={() => updatePreferences({ ...preferences, theme: nextTheme })}
+            aria-label={t("theme.switch", {
+              current: t(`theme.name.${preferences.theme}`),
+              next: t(`theme.name.${nextTheme}`),
+            })}
+            data-testid="topbar-theme"
+          >
+            <ThemeIcon theme={preferences.theme} />
+          </button>
+          <button
             className="icon-button icon-button--soft topbar-language"
             type="button"
             lang={nextLanguage}
@@ -702,4 +742,9 @@ export default function App() {
       {showAppSplash ? <AppSplash /> : null}
     </I18nProvider>
   );
+}
+
+function ThemeIcon({ theme }: { theme: ThemePreference }) {
+  const Icon = theme === "dark" ? Moon : theme === "light" ? Sun : Monitor;
+  return <Icon size={20} aria-hidden="true" />;
 }

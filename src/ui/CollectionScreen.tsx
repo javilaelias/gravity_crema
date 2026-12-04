@@ -1,6 +1,5 @@
 import { Lock, Trophy } from "lucide-react";
-import type { CSSProperties } from "react";
-import type { GameConfig, TileLevel } from "../game/types";
+import type { GameConfig } from "../game/types";
 import { tileDescription, tileLabel, tileShortLabel } from "../i18n/content";
 import { useI18n } from "../i18n/I18nProvider";
 
@@ -8,13 +7,6 @@ interface CollectionScreenProps {
   bestRank: number;
   config: GameConfig;
   currentRank: number;
-}
-
-function cardStyle(level: TileLevel): CSSProperties {
-  return {
-    "--collection-bg": level.color,
-    "--collection-color": level.textColor,
-  } as CSSProperties;
 }
 
 export default function CollectionScreen({
@@ -51,9 +43,11 @@ export default function CollectionScreen({
             <article
               className={`collection-card ${unlocked ? "is-unlocked" : "is-locked"}`}
               key={level.key}
-              style={cardStyle(level)}
             >
-              <div className="collection-card__tile">
+              <div
+                className="collection-card__tile"
+                data-tile={unlocked ? level.key : undefined}
+              >
                 {unlocked ? (
                   <>
                     <span>{level.value}</span>

@@ -1,5 +1,5 @@
 import { Activity, Flag, Medal, Share2, Trophy, Zap } from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { TileLevel } from "../game/types";
 import { tileLabel, tileShortLabel } from "../i18n/content";
 import { useI18n } from "../i18n/I18nProvider";
@@ -14,13 +14,6 @@ interface StatCardProps {
   icon: ReactNode;
   label: string;
   value: string;
-}
-
-function tileStyle(level: TileLevel): CSSProperties {
-  return {
-    "--stats-tile-bg": level.color,
-    "--stats-tile-color": level.textColor,
-  } as CSSProperties;
 }
 
 function StatCard({ icon, label, value }: StatCardProps) {
@@ -43,7 +36,7 @@ export default function StatsScreen({ bestLevel, stats }: StatsScreenProps) {
   return (
     <section className="stats-view" aria-label={t("stats.label")}>
       <div className="stats-hero">
-        <div className="stats-hero__tile" style={tileStyle(bestLevel)}>
+        <div className="stats-hero__tile" data-tile={bestLevel.key}>
           <span>{bestLevel.value}</span>
           <strong>{tileShortLabel(t, bestLevel)}</strong>
         </div>

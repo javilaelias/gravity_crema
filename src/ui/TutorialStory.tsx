@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { ArrowLeft, CircleAlert, Sparkles, Trophy } from "lucide-react";
 import type { GameConfig, TileLevel } from "../game/types";
 import type { MessageKey } from "../i18n";
@@ -69,12 +68,7 @@ function TutorialTile({
   return (
     <span
       className={small ? "tutorial-tile tutorial-tile--small" : "tutorial-tile"}
-      style={
-        {
-          "--tutorial-tile-bg": level.color,
-          "--tutorial-tile-color": level.textColor,
-        } as CSSProperties
-      }
+      data-tile={level.key}
     >
       <b>{level.value}</b>
       <em>{tileShortLabel(t, level)}</em>

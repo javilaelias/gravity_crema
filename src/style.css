@@ -6,21 +6,159 @@
   --gold: #d7a642;
   --grass: #335f42;
   --ink: #251016;
-  --muted: #826a58;
+  --muted: #76604f;
   --panel: rgba(255, 248, 232, 0.78);
   --line: rgba(91, 16, 32, 0.16);
   --shadow: 0 14px 36px rgba(55, 9, 20, 0.16);
+
+  /* Tokens semánticos de página (G3): se redefinen en [data-theme="dark"]. Modales, splash y toast
+     son guinda en ambos temas y siguen usando --cream-strong / --burgundy-deep. */
+  --page-bg: #f6eddc;
+  --page-top: rgba(255, 248, 232, 0.92);
+  --page-bottom: rgba(246, 237, 220, 0.98);
+  --heading: #370914;
+  --surface: rgba(255, 248, 232, 0.66);
+  --surface-soft: rgba(255, 248, 232, 0.58);
+  --surface-faint: rgba(255, 248, 232, 0.46);
+  --soft-bg: rgba(91, 16, 32, 0.08);
+  --soft-fg: #5b1020;
+  --faint: rgba(37, 16, 22, 0.42);
+  --track: rgba(91, 16, 32, 0.1);
+  --locked-fg: rgba(91, 16, 32, 0.58);
+  --board-ring: transparent;
+  --tile-ring: transparent;
+
+  /* Fichas por tema (contraste AA medido en src/theme/theme.test.ts). */
+  --tile-hincha-bg: #fff3d3;
+  --tile-hincha-fg: #4a1723;
+  --tile-socio-bg: #f0dfbc;
+  --tile-socio-fg: #4a1723;
+  --tile-canterano-bg: #e7c88e;
+  --tile-canterano-fg: #3f1520;
+  --tile-debutante-bg: #dca85f;
+  --tile-debutante-fg: #351019;
+  --tile-titular-bg: #b84146;
+  --tile-titular-fg: #fff8e8;
+  --tile-goleador-bg: #8c2032;
+  --tile-goleador-fg: #fff8e8;
+  --tile-capitan-bg: #651525;
+  --tile-capitan-fg: #fff8e8;
+  --tile-idolo-bg: #4d101e;
+  --tile-idolo-fg: #ffe9ad;
+  --tile-campeon-bg: #335f42;
+  --tile-campeon-fg: #fff8e8;
+  --tile-leyenda-bg: #263d33;
+  --tile-leyenda-fg: #ffe9ad;
+  --tile-eterno-bg: #171717;
+  --tile-eterno-fg: #ffd777;
+  --tile-gloria-maxima-bg: #050505;
+  --tile-gloria-maxima-fg: #fff1ba;
   --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
+  color-scheme: light;
   color: var(--ink);
   background:
-    linear-gradient(180deg, rgba(255, 248, 232, 0.92), rgba(246, 237, 220, 0.98)),
-    var(--cream);
+    linear-gradient(180deg, var(--page-top), var(--page-bottom)),
+    var(--page-bg);
   font: 16px/1.4 var(--font);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f6eddc;
+  --muted: #c9b29e;
+  --panel: rgba(255, 248, 232, 0.07);
+  --line: rgba(255, 248, 232, 0.14);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --page-bg: #170b0f;
+  --page-top: #231016;
+  --page-bottom: #140a0d;
+  --heading: #fbe9cc;
+  --surface: rgba(255, 248, 232, 0.06);
+  --surface-soft: rgba(255, 248, 232, 0.05);
+  --surface-faint: rgba(255, 248, 232, 0.04);
+  --soft-bg: rgba(255, 248, 232, 0.1);
+  --soft-fg: #f0c987;
+  --faint: rgba(246, 237, 220, 0.45);
+  --track: rgba(255, 248, 232, 0.12);
+  --locked-fg: rgba(246, 237, 220, 0.55);
+  --board-ring: rgba(215, 166, 66, 0.28);
+  /* eterno y gloria-maxima son casi negras: anillo dorado para separarlas del tablero y del fondo. */
+  --tile-ring: #d7a642;
+  --tile-hincha-bg: #f1e4c6;
+  --tile-hincha-fg: #4a1723;
+  --tile-socio-bg: #e4d1ab;
+  --tile-socio-fg: #4a1723;
+}
+
+[data-tile="hincha"] {
+  --tile-bg: var(--tile-hincha-bg);
+  --tile-fg: var(--tile-hincha-fg);
+}
+
+[data-tile="socio"] {
+  --tile-bg: var(--tile-socio-bg);
+  --tile-fg: var(--tile-socio-fg);
+}
+
+[data-tile="canterano"] {
+  --tile-bg: var(--tile-canterano-bg);
+  --tile-fg: var(--tile-canterano-fg);
+}
+
+[data-tile="debutante"] {
+  --tile-bg: var(--tile-debutante-bg);
+  --tile-fg: var(--tile-debutante-fg);
+}
+
+[data-tile="titular"] {
+  --tile-bg: var(--tile-titular-bg);
+  --tile-fg: var(--tile-titular-fg);
+}
+
+[data-tile="goleador"] {
+  --tile-bg: var(--tile-goleador-bg);
+  --tile-fg: var(--tile-goleador-fg);
+}
+
+[data-tile="capitan"] {
+  --tile-bg: var(--tile-capitan-bg);
+  --tile-fg: var(--tile-capitan-fg);
+}
+
+[data-tile="idolo"] {
+  --tile-bg: var(--tile-idolo-bg);
+  --tile-fg: var(--tile-idolo-fg);
+}
+
+[data-tile="campeon"] {
+  --tile-bg: var(--tile-campeon-bg);
+  --tile-fg: var(--tile-campeon-fg);
+}
+
+[data-tile="leyenda"] {
+  --tile-bg: var(--tile-leyenda-bg);
+  --tile-fg: var(--tile-leyenda-fg);
+}
+
+[data-tile="eterno"] {
+  --tile-bg: var(--tile-eterno-bg);
+  --tile-fg: var(--tile-eterno-fg);
+}
+
+[data-tile="gloria-maxima"] {
+  --tile-bg: var(--tile-gloria-maxima-bg);
+  --tile-fg: var(--tile-gloria-maxima-fg);
+}
+
+[data-theme="dark"] [data-tile="eterno"],
+[data-theme="dark"] [data-tile="gloria-maxima"] {
+  outline: 2px solid var(--tile-ring);
+  outline-offset: -2px;
 }
 
 * {
@@ -168,7 +306,7 @@ p {
 }
 
 h1 {
-  color: var(--burgundy-deep);
+  color: var(--heading);
   font-size: clamp(1.8rem, 8vw, 2.4rem);
   line-height: 1;
 }
@@ -201,8 +339,8 @@ h2 {
 }
 
 .icon-button--soft {
-  color: var(--burgundy);
-  background: rgba(91, 16, 32, 0.08);
+  color: var(--soft-fg);
+  background: var(--soft-bg);
   box-shadow: none;
 }
 
@@ -235,7 +373,7 @@ h2 {
 
 .score-box strong,
 .status-panel strong {
-  color: var(--burgundy-deep);
+  color: var(--heading);
   font-size: 1.04rem;
   line-height: 1.1;
 }
@@ -255,7 +393,7 @@ h2 {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 248, 232, 0.66);
+  background: var(--surface);
 }
 
 .status-panel div {
@@ -272,8 +410,8 @@ h2 {
   gap: 7px;
   padding: 0 12px;
   border-radius: 8px;
-  color: var(--burgundy);
-  background: rgba(91, 16, 32, 0.08);
+  color: var(--soft-fg);
+  background: var(--soft-bg);
   font-weight: 800;
 }
 
@@ -287,7 +425,7 @@ h2 {
   margin: 0 0 10px;
   border: 1px solid rgba(215, 166, 66, 0.62);
   border-radius: 8px;
-  color: var(--burgundy-deep);
+  color: var(--heading);
   background: rgba(215, 166, 66, 0.26);
   font-weight: 950;
   cursor: pointer;
@@ -311,7 +449,7 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--muted);
-  background: rgba(255, 248, 232, 0.58);
+  background: var(--surface-soft);
   font-size: 0.78rem;
   font-weight: 950;
   cursor: pointer;
@@ -338,7 +476,7 @@ h2 {
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.08)),
     var(--burgundy);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow), 0 0 0 1px var(--board-ring);
   touch-action: none;
   user-select: none;
 }
@@ -373,7 +511,7 @@ h2 {
   gap: 2px;
   overflow: hidden;
   border-radius: 7px;
-  color: var(--tile-color);
+  color: var(--tile-fg);
   background: var(--tile-bg);
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.1);
   transition:
@@ -428,14 +566,14 @@ h2 {
   padding: 7px 9px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  color: rgba(37, 16, 22, 0.42);
-  background: rgba(255, 248, 232, 0.46);
+  color: var(--faint);
+  background: var(--surface-faint);
   font-size: 0.72rem;
   font-weight: 900;
 }
 
 .progress-chip.is-unlocked {
-  color: var(--burgundy);
+  color: var(--soft-fg);
   border-color: rgba(215, 166, 66, 0.62);
   background: rgba(215, 166, 66, 0.2);
 }
@@ -466,7 +604,7 @@ h2 {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 248, 232, 0.66);
+  background: var(--surface);
 }
 
 .collection-summary span {
@@ -477,7 +615,7 @@ h2 {
 }
 
 .collection-summary strong {
-  color: var(--burgundy-deep);
+  color: var(--heading);
   font-size: 1.08rem;
 }
 
@@ -495,7 +633,7 @@ h2 {
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 248, 232, 0.66);
+  background: var(--surface);
 }
 
 .collection-card.is-locked {
@@ -511,8 +649,8 @@ h2 {
   justify-content: center;
   gap: 2px;
   border-radius: 7px;
-  color: var(--collection-color);
-  background: var(--collection-bg);
+  color: var(--tile-fg);
+  background: var(--tile-bg);
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.1);
 }
 
@@ -547,7 +685,7 @@ h2 {
 
 .collection-card__copy h3 {
   margin: 0 0 2px;
-  color: var(--burgundy-deep);
+  color: var(--heading);
   font-size: 1rem;
   line-height: 1.1;
 }
@@ -589,8 +727,8 @@ h2 {
   justify-content: center;
   gap: 2px;
   border-radius: 8px;
-  color: var(--stats-tile-color);
-  background: var(--stats-tile-bg);
+  color: var(--tile-fg);
+  background: var(--tile-bg);
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
 }
 
@@ -622,7 +760,7 @@ h2 {
 .stats-hero__content strong {
   display: block;
   overflow-wrap: anywhere;
-  color: var(--burgundy-deep);
+  color: var(--heading);
   font-size: 1.28rem;
   line-height: 1.05;
 }
@@ -648,7 +786,7 @@ h2 {
   padding: 11px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 248, 232, 0.66);
+  background: var(--surface);
 }
 
 .stats-card svg {
@@ -658,7 +796,7 @@ h2 {
 
 .stats-card strong {
   overflow-wrap: anywhere;
-  color: var(--burgundy-deep);
+  color: var(--heading);
   font-size: 1.22rem;
   line-height: 1.05;
 }
@@ -689,7 +827,7 @@ h2 {
 }
 
 .achievements-summary strong {
-  color: var(--burgundy-deep);
+  color: var(--heading);
   font-size: 1.38rem;
   line-height: 1;
 }
@@ -708,7 +846,7 @@ h2 {
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 248, 232, 0.66);
+  background: var(--surface);
 }
 
 .achievement-card.is-locked {
@@ -727,8 +865,8 @@ h2 {
 }
 
 .achievement-card.is-locked .achievement-card__icon {
-  color: rgba(91, 16, 32, 0.58);
-  background: rgba(91, 16, 32, 0.1);
+  color: var(--locked-fg);
+  background: var(--track);
 }
 
 .achievement-card__copy {
@@ -739,7 +877,7 @@ h2 {
 
 .achievement-card__copy h3 {
   margin: 0 0 2px;
-  color: var(--burgundy-deep);
+  color: var(--heading);
   font-size: 0.98rem;
   line-height: 1.1;
 }
@@ -760,7 +898,7 @@ h2 {
   height: 7px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(91, 16, 32, 0.1);
+  background: var(--track);
 }
 
 .achievement-progress i {
@@ -1054,8 +1192,6 @@ h2 {
 }
 
 .tutorial-tile {
-  --tutorial-tile-bg: var(--cream-strong);
-  --tutorial-tile-color: var(--burgundy-deep);
   width: 54px;
   aspect-ratio: 1;
   display: inline-flex;
@@ -1064,8 +1200,8 @@ h2 {
   justify-content: center;
   gap: 1px;
   border-radius: 7px;
-  color: var(--tutorial-tile-color);
-  background: var(--tutorial-tile-bg);
+  color: var(--tile-fg, var(--burgundy-deep));
+  background: var(--tile-bg, var(--cream-strong));
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
 }
 
