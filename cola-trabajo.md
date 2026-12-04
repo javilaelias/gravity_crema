@@ -144,12 +144,15 @@
       Aceptación: textos dentro de límites de Play (30/80/4000) con conteo citado; ≥ 4 capturas por idioma;
       nada menciona al club.
       QA: juvinqa APROBADO
-- [ ] G10: v1.0.0 Android — `versionName 1.0.0`/`versionCode 3` (`android/app/build.gradle:18-19`, hoy `0.1.0`/`2`), `package.json` 1.0.0, `android:sync`, `android:debug`, `android:smoke` (`build:qa`, AVD `GravityCrema_API35_CI`). Riesgo: mecánico.
+- [x] G10: v1.0.0 Android — `versionName 1.0.0`/`versionCode 3` (`android/app/build.gradle:18-19`, hoy `0.1.0`/`2`), `package.json` 1.0.0, `android:sync`, `android:debug`, `android:smoke` (`build:qa`, AVD `GravityCrema_API35_CI`). Riesgo: mecánico. - cerrado 2026-12-04: G10 v1.0.0 Android — versionName 1.0.0/versionCode 3, gravitU-debug.apk, smoke verde ES/EN (selector de idioma, adb -s emulator-*), coordenadas validadas sin recalibrar; scripts de build con `.\gradlew.bat` y JDK 21 autodetectado.
       Validar y, si hace falta, recalibrar las coordenadas de `scripts/android-smoke-test.mjs:411-437` tras
       los cambios de barra de G1/G3. El smoke en EN cambia el idioma tocando el selector (sin hook QA nuevo
       en el build normal). Sin AAB firmado: eso es M1.
       Aceptación: `gravitU-debug.apk` generado; smoke verde en ES y EN con capturas nuevas; `dist/` normal sin
       `qa_force_game_over`.
+      QA: juvinqa APROBADO
+      npm run android:smoke → exit 0 (ES + EN, 15 capturas qa/android-smoke-*.png)
+      npm run test → 85 passed; grep qa_force_game_over dist/ → sin hits
 - [ ] M1 [manual]: firmar el AAB v1.0.0 — decidido 2026-12-03: la keystore original no existe y nunca se publicó; crear una nueva con `npm run android:release-key`, respaldarla fuera del repo (y en Drive); `npm run android:bundle` + `jarsigner -verify`. Provisional: v1.0.0 cierra con el APK debug.
 - [ ] M2 [manual]: probar la APK en teléfono físico (swipe, compartir, vibración, ES/EN, tema, reduce-motion del sistema).
 - [ ] M3 [manual]: revisar la política, definir titular y correo (reemplaza `CONTACTO_PENDIENTE`) y publicarla en URL pública (Play la exige). Provisional: `privacy.html` dentro de la app.
