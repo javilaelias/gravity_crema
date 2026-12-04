@@ -10,3 +10,7 @@ Acciones que solo puede hacer el dueño. El agente deja un provisional seguro y 
   ES/EN en `docs/PRIVACY.md` y `public/privacy.html` (dentro de la app, Ajustes → Privacidad) con el marcador
   `CONTACTO_PENDIENTE`. Revisar el texto, reemplazar el marcador en ambos archivos (mismo texto), quitar
   "BORRADOR / DRAFT" y publicar la página en una URL pública (Play la exige en la ficha).
+
+| # | Pendiente | Valor provisional con el que sigue la cola | Bloquea |
+|---|---|---|---|
+| 1 | [humano] crear keystore con npm run android:release-key, respaldarla en Drive, luego android:bundle + jarsigner -verify (2026-12-04, rollout) | ninguno: item saltado por el driver | M1 [manual]: firmar el AAB v1.0.0 — decidido 2026-12-03: la keystore original no existe y ... |
