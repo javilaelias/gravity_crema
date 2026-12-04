@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import { ArrowLeft, CircleAlert, Sparkles, Trophy } from "lucide-react";
 import type { GameConfig, TileLevel } from "../game/types";
+import type { MessageKey } from "../i18n";
+import { useI18n } from "../i18n/I18nProvider";
 
 interface TutorialStoryProps {
   config: GameConfig;
@@ -8,10 +10,10 @@ interface TutorialStoryProps {
 }
 
 interface DemoRound {
-  title: string;
-  player: string;
-  game: string;
-  result: string;
+  id: string;
+  level: number;
+  player: MessageKey;
+  game: MessageKey;
   mergeRanks: [number, number];
   resultRank: number;
   spawnRank: number;
@@ -19,28 +21,28 @@ interface DemoRound {
 
 const demoRounds: DemoRound[] = [
   {
-    title: "Nivel 1",
-    player: "Yo deslizo a la izquierda.",
-    game: "El juego agrega una ficha nueva.",
-    result: "Dos Hincha se vuelven Socio.",
+    id: "round1",
+    level: 1,
+    player: "tutorial.round1.player",
+    game: "tutorial.round1.game",
     mergeRanks: [0, 0],
     resultRank: 1,
     spawnRank: 0,
   },
   {
-    title: "Nivel 2",
-    player: "Yo vuelvo a juntar dos iguales.",
-    game: "El tablero responde con otra ficha chica.",
-    result: "Dos Socio se vuelven Canterano.",
+    id: "round2",
+    level: 2,
+    player: "tutorial.round2.player",
+    game: "tutorial.round2.game",
     mergeRanks: [1, 1],
     resultRank: 2,
     spawnRank: 0,
   },
   {
-    title: "Nivel 3",
-    player: "Yo sigo ordenando el espacio.",
-    game: "El juego presiona llenando casillas.",
-    result: "Dos Canterano se vuelven Debutante.",
+    id: "round3",
+    level: 3,
+    player: "tutorial.round3.player",
+    game: "tutorial.round3.game",
     mergeRanks: [2, 2],
     resultRank: 3,
     spawnRank: 1,
@@ -101,7 +103,7 @@ function DemoBoard({ config, round }: { config: GameConfig; round: DemoRound }) 
   return (
     <div className="tutorial-board" aria-hidden="true">
       {cells.map((rank, index) => (
-        <span className="tutorial-board__cell" key={`${round.title}-${index}`}>
+        <span className="tutorial-board__cell" key={`${round.id}-${index}`}>
           {rank === null ? null : <TutorialTile config={config} rank={rank} small />}
         </span>
       ))}
@@ -110,31 +112,34 @@ function DemoBoard({ config, round }: { config: GameConfig; round: DemoRound }) 
 }
 
 export default function TutorialStory({ config, targetLevel }: TutorialStoryProps) {
+  const { t } = useI18n();
+
   return (
-    <section className="tutorial-story" aria-label="Demo paso a paso">
+    <section className="tutorial-story" aria-label={t("tutorial.label")}>
       <div className="tutorial-story__intro">
         <Sparkles size={17} aria-hidden="true" />
-        <p>
-          No juegas contra otra persona. El turno es asi: primero juegas tu,
-          luego el tablero responde agregando una ficha. Repite esto hasta ganar
-          o quedarte sin espacio.
-        </p>
+        <p>{t("tutorial.intro")}</p>
       </div>
 
       <div className="tutorial-rounds">
         {demoRounds.map((round) => (
-          <article className="tutorial-round" key={round.title}>
+          <article className="tutorial-round" key={round.id}>
             <div className="tutorial-round__header">
-              <strong>{round.title}</strong>
-              <span>{round.result}</span>
+              <strong>{t("tutorial.level", { n: round.level })}</strong>
+              <span>
+                {t("tutorial.result", {
+                  from: getLevel(config, round.mergeRanks[0]).label,
+                  to: getLevel(config, round.resultRank).label,
+                })}
+              </span>
             </div>
 
             <div className="tutorial-turns">
               <div className="tutorial-turn tutorial-turn--player">
-                <span>Yo</span>
+                <span>{t("tutorial.me")}</span>
                 <p>
                   <ArrowLeft size={16} aria-hidden="true" />
-                  {round.player}
+                  {t(round.player)}
                 </p>
               </div>
               <div className="tutorial-formula" aria-hidden="true">
@@ -145,8 +150,8 @@ export default function TutorialStory({ config, targetLevel }: TutorialStoryProp
                 <TutorialTile config={config} rank={round.resultRank} small />
               </div>
               <div className="tutorial-turn tutorial-turn--game">
-                <span>Juego</span>
-                <p>{round.game}</p>
+                <span>{t("tutorial.game")}</span>
+                <p>{t(round.game)}</p>
               </div>
             </div>
 
@@ -159,14 +164,12 @@ export default function TutorialStory({ config, targetLevel }: TutorialStoryProp
         <div>
           <Trophy size={18} aria-hidden="true" />
           <p>
-            Tu ganas cuando creas la ficha <strong>{targetLevel.label}</strong>.
+            {t("tutorial.winBefore")} <strong>{targetLevel.label}</strong>.
           </p>
         </div>
         <div>
           <CircleAlert size={18} aria-hidden="true" />
-          <p>
-            El juego gana si llena el tablero y ya no queda ningun movimiento.
-          </p>
+          <p>{t("tutorial.lose")}</p>
         </div>
       </div>
     </section>

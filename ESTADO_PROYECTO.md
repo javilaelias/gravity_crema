@@ -6,7 +6,7 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 
 - **Producto:** juego casual tipo 2048 con 12 fichas futboleras crema (Hincha → Gloria máxima), tutorial en cuento de 3 niveles, colección, logros y stats locales, compartir resultado. Nombre público `gravitU`.
 - **Versión:** `0.1.0` (`versionCode 2`), MVP jugable en web/PWA y Android. Nunca publicado.
-- **En curso:** plan a v1.0.0 en `cola-trabajo.md` (pre-aprobado: `openspec/changes/plan-v1-0-0/concilio.md`). Ningún ítem ejecutado todavía.
+- **En curso:** plan a v1.0.0 en `cola-trabajo.md` (pre-aprobado: `openspec/changes/plan-v1-0-0/concilio.md`). G1 hecho: i18n ES/EN (`src/i18n/`, selector en barra y Ajustes); detalle en `openspec/changes/archive/2026-12-04-g1-i18n-base`.
 - **Familia:** sigue APARTE de CremayGuinda en v1.0.0; login y ranking único se harán después en CremayGuinda (ítem G7 solo documenta el enganche).
 
 ## Stack e infraestructura

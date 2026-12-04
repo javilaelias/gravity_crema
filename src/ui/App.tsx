@@ -35,6 +35,8 @@ import {
 import { loadLocalStats, subscribeLocalStats } from "../services/localStats";
 import { isStandaloneDisplay, type InstallPromptEvent } from "../services/pwa";
 import { sharePayload } from "../services/share";
+import { languages, type Language } from "../i18n";
+import { buildI18nValue, I18nProvider, useI18n } from "../i18n/I18nProvider";
 import AchievementToast from "./AchievementToast";
 import AchievementsScreen from "./AchievementsScreen";
 import Board from "./Board";
@@ -52,15 +54,17 @@ const qaHooksEnabled = import.meta.env.VITE_ENABLE_QA_HOOKS === "1";
 type ActiveView = "game" | "collection" | "stats" | "achievements";
 
 function AppSplash() {
+  const { t } = useI18n();
+
   return (
-    <section className="app-splash" role="status" aria-label="Cargando gravitU">
+    <section className="app-splash" role="status" aria-label={t("app.splash.label")}>
       <div className="app-splash__mark" aria-hidden="true">
         gU
       </div>
       <div className="app-splash__copy">
-        <span>Puzzle futbolero</span>
+        <span>{t("app.splash.eyebrow")}</span>
         <strong>gravitU</strong>
-        <p>Fusiona, progresa y rompe tu record.</p>
+        <p>{t("app.splash.tagline")}</p>
       </div>
       <div className="app-splash__loader" aria-hidden="true">
         <i />
@@ -133,6 +137,13 @@ export default function App() {
     [game.bestRank, game.bestScore, localStats],
   );
   const statsBestLevel = getLevel(visibleStats.bestRank);
+  const i18n = useMemo(
+    () => buildI18nValue(preferences.language),
+    [preferences.language],
+  );
+  const { t, locale } = i18n;
+  const nextLanguage: Language =
+    languages[(languages.indexOf(preferences.language) + 1) % languages.length];
   const presentedStatus =
     qaHooksEnabled && qaForcedStatus ? qaForcedStatus : game.status;
 
@@ -151,6 +162,10 @@ export default function App() {
   useEffect(() => {
     persistPreferences(preferences);
   }, [preferences]);
+
+  useEffect(() => {
+    document.documentElement.lang = preferences.language;
+  }, [preferences.language]);
 
   useEffect(() => subscribeLocalStats(setLocalStats), []);
 
@@ -349,7 +364,10 @@ export default function App() {
   }, [activeView, showHelp, showOnboarding, showSettings]);
 
   async function shareResult() {
-    const text = `Hice ${game.score.toLocaleString("es-PE")} puntos y llegue a ${highestLevel.label} en gravitU.`;
+    const text = t("app.shareText", {
+      score: game.score.toLocaleString(locale),
+      tile: highestLevel.label,
+    });
 
     try {
       await sharePayload({
@@ -462,19 +480,35 @@ export default function App() {
   }
 
   return (
-    <>
+    <I18nProvider language={preferences.language}>
       <main className="app-shell" aria-hidden={showAppSplash ? "true" : undefined}>
-      <header className="topbar">
+      <header className="topbar" data-testid="topbar">
         <div>
-          <p className="eyebrow">Puzzle futbolero</p>
+          <p className="eyebrow">{t("app.eyebrow")}</p>
           <h1 onClick={triggerQaGameOver}>gravitU</h1>
         </div>
         <div className="topbar-actions">
           <button
+            className="icon-button icon-button--soft topbar-language"
+            type="button"
+            lang={nextLanguage}
+            onClick={() =>
+              updatePreferences({ ...preferences, language: nextLanguage })
+            }
+            aria-label={t("language.switch", {
+              current: t(`language.name.${preferences.language}`),
+              next: t(`language.name.${nextLanguage}`),
+            })}
+            data-testid="topbar-language"
+          >
+            {preferences.language.toUpperCase()}
+          </button>
+          <button
             className="icon-button icon-button--soft"
             type="button"
             onClick={() => setShowSettings(true)}
-            aria-label="Ajustes"
+            aria-label={t("app.settings")}
+            data-testid="topbar-settings"
           >
             <Settings size={21} aria-hidden="true" />
           </button>
@@ -482,7 +516,8 @@ export default function App() {
             className="icon-button icon-button--soft"
             type="button"
             onClick={() => setShowHelp(true)}
-            aria-label="Como jugar"
+            aria-label={t("app.help")}
+            data-testid="topbar-help"
           >
             <HelpCircle size={21} aria-hidden="true" />
           </button>
@@ -490,7 +525,8 @@ export default function App() {
             className="icon-button"
             type="button"
             onClick={restartGame}
-            aria-label="Reiniciar partida"
+            aria-label={t("app.restart")}
+            data-testid="topbar-restart"
           >
             <RotateCcw size={21} aria-hidden="true" />
           </button>
@@ -500,68 +536,72 @@ export default function App() {
       {!isStandalone && installPrompt ? (
         <button className="install-banner" type="button" onClick={installApp}>
           <Download size={18} aria-hidden="true" />
-          Instalar app
+          {t("app.install")}
         </button>
       ) : null}
 
-      <section className="score-row" aria-label="Marcador">
+      <section className="score-row" aria-label={t("app.scoreboard")}>
         <div className="score-box">
-          <span>Puntos</span>
-          <strong>{game.score.toLocaleString("es-PE")}</strong>
+          <span>{t("app.score")}</span>
+          <strong>{game.score.toLocaleString(locale)}</strong>
         </div>
         <div className="score-box">
-          <span>Récord</span>
-          <strong>{game.bestScore.toLocaleString("es-PE")}</strong>
+          <span>{t("app.best")}</span>
+          <strong>{game.bestScore.toLocaleString(locale)}</strong>
         </div>
         <div className="score-box score-box--accent">
-          <span>Objetivo</span>
+          <span>{t("app.target")}</span>
           <strong>{targetLevel.value}</strong>
         </div>
       </section>
 
       <section className="status-panel" aria-live="polite">
         <div>
-          <span>Mejor ficha</span>
+          <span>{t("app.bestTile")}</span>
           <strong>{highestLevel.label}</strong>
         </div>
         <button className="ghost-button" type="button" onClick={shareResult}>
           <Share2 size={17} aria-hidden="true" />
-          Compartir
+          {t("app.share")}
         </button>
       </section>
 
-      <nav className="view-tabs" aria-label="Vistas">
+      <nav className="view-tabs" aria-label={t("app.views")}>
         <button
           className={activeView === "game" ? "is-active" : ""}
           type="button"
           onClick={() => setActiveView("game")}
+          data-testid="tab-game"
         >
           <Grid2X2 size={18} aria-hidden="true" />
-          Juego
+          {t("app.view.game")}
         </button>
         <button
           className={activeView === "collection" ? "is-active" : ""}
           type="button"
           onClick={() => setActiveView("collection")}
+          data-testid="tab-collection"
         >
           <Trophy size={18} aria-hidden="true" />
-          Album
+          {t("app.view.collection")}
         </button>
         <button
           className={activeView === "stats" ? "is-active" : ""}
           type="button"
           onClick={() => setActiveView("stats")}
+          data-testid="tab-stats"
         >
           <Activity size={18} aria-hidden="true" />
-          Stats
+          {t("app.view.stats")}
         </button>
         <button
           className={activeView === "achievements" ? "is-active" : ""}
           type="button"
           onClick={() => setActiveView("achievements")}
+          data-testid="tab-achievements"
         >
           <Award size={18} aria-hidden="true" />
-          Logros
+          {t("app.view.achievements")}
         </button>
       </nav>
 
@@ -590,7 +630,7 @@ export default function App() {
             }}
           />
 
-          <section className="progress-strip" aria-label="Camino de progresión">
+          <section className="progress-strip" aria-label={t("app.progress")}>
             {config.tileLevels.slice(0, config.winRank + 1).map((level) => (
               <span
                 className={
@@ -605,9 +645,7 @@ export default function App() {
             ))}
           </section>
 
-          <p className="hint">
-            Desliza para juntar fichas iguales. Alcanza {targetLevel.label}.
-          </p>
+          <p className="hint">{t("app.hint", { target: targetLevel.label })}</p>
         </>
       ) : activeView === "collection" ? (
         <CollectionScreen
@@ -665,6 +703,6 @@ export default function App() {
       </main>
 
       {showAppSplash ? <AppSplash /> : null}
-    </>
+    </I18nProvider>
   );
 }

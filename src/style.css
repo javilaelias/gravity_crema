@@ -1545,6 +1545,45 @@ h2 {
   }
 }
 
+.topbar-language {
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.setting-segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 8px;
+  background: rgba(255, 248, 232, 0.12);
+}
+
+.setting-segmented button {
+  min-height: 44px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--cream-strong);
+  background: transparent;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.setting-segmented button.is-active {
+  color: var(--burgundy-deep);
+  background: var(--cream-strong);
+}
+
+.setting-segmented button:focus-visible,
+.topbar-language:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
 @media (min-width: 760px) {
   .app-shell {
     padding-top: 28px;

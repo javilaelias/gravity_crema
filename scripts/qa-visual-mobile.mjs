@@ -8,10 +8,10 @@ const viewports = [
   { name: "412", width: 412, height: 892 },
 ];
 const views = [
-  { name: "juego", label: "Juego" },
-  { name: "album", label: "Album" },
-  { name: "stats", label: "Stats" },
-  { name: "logros", label: "Logros" },
+  { name: "juego", testId: "tab-game" },
+  { name: "album", testId: "tab-collection" },
+  { name: "stats", testId: "tab-stats" },
+  { name: "logros", testId: "tab-achievements" },
 ];
 
 await mkdir(outputDir, { recursive: true });
@@ -31,7 +31,7 @@ for (const viewport of viewports) {
 
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   await page.evaluate(() => {
-    window.localStorage.setItem("gravity-crema-onboarding-v1", "seen");
+    window.localStorage.setItem("gravity-crema-onboarding-v3", "seen");
     window.localStorage.setItem(
       "gravity-crema-local-stats-v1",
       JSON.stringify({
@@ -85,9 +85,7 @@ for (const viewport of viewports) {
       path: `${outputDir}/${viewport.name}-onboarding.png`,
     });
 
-    const onboardingButton = page.getByRole("button", {
-      name: /Entendido, jugar/i,
-    });
+    const onboardingButton = page.getByTestId("onboarding-start");
 
     try {
       await page.locator(".onboarding-panel").evaluate((panel) => {
@@ -96,8 +94,6 @@ for (const viewport of viewports) {
       await onboardingButton.click({ timeout: 5000 });
     } catch {
       await page.evaluate(() => {
-        window.localStorage.setItem("gravity-crema-onboarding-v1", "seen");
-        window.localStorage.setItem("gravity-crema-onboarding-v2", "seen");
         window.localStorage.setItem("gravity-crema-onboarding-v3", "seen");
       });
       await page.reload({ waitUntil: "networkidle" });
@@ -107,12 +103,31 @@ for (const viewport of viewports) {
     await page.waitForTimeout(250);
   }
 
+  const topbar = await page.getByTestId("topbar").evaluate((element) => {
+    const actions = element.querySelector(".topbar-actions");
+    const rect = element.getBoundingClientRect();
+    const actionsRect = actions?.getBoundingClientRect();
+    return {
+      width: Math.round(rect.width),
+      scrollWidth: element.scrollWidth,
+      actionsLeft: Math.round(actionsRect?.left ?? 0),
+      actionsRight: Math.round(actionsRect?.right ?? 0),
+      viewport: window.innerWidth,
+      pageScrollWidth: document.documentElement.scrollWidth,
+    };
+  });
+  console.log(`[${viewport.name}] barra superior: ${JSON.stringify(topbar)}`);
+
+  if (
+    topbar.scrollWidth > topbar.width ||
+    topbar.actionsRight > topbar.viewport ||
+    topbar.pageScrollWidth > topbar.viewport
+  ) {
+    throw new Error(`Desborde de la barra superior en ${viewport.name} px`);
+  }
+
   for (const view of views) {
-    if (view.name !== "juego") {
-      await page.getByRole("button", { name: view.label }).click();
-    } else {
-      await page.getByRole("button", { name: "Juego" }).click();
-    }
+    await page.getByTestId(view.testId).click();
 
     await page.screenshot({
       fullPage: true,

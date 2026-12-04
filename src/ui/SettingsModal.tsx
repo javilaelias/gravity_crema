@@ -1,5 +1,7 @@
-import { RotateCcw, Smartphone, Volume2, X } from "lucide-react";
+import { Languages, RotateCcw, Smartphone, Volume2, X } from "lucide-react";
 import type { UserPreferences } from "../app/persistence";
+import { languages } from "../i18n";
+import { useI18n } from "../i18n/I18nProvider";
 
 interface SettingsModalProps {
   preferences: UserPreferences;
@@ -14,6 +16,8 @@ export default function SettingsModal({
   onClose,
   onReplayTutorial,
 }: SettingsModalProps) {
+  const { t } = useI18n();
+
   return (
     <div className="modal-backdrop" role="presentation">
       <section
@@ -24,14 +28,14 @@ export default function SettingsModal({
       >
         <header className="settings-modal__header">
           <div>
-            <p className="eyebrow">Partida</p>
-            <h2 id="settings-title">Ajustes</h2>
+            <p className="eyebrow">{t("settings.eyebrow")}</p>
+            <h2 id="settings-title">{t("settings.title")}</h2>
           </div>
           <button
             className="icon-button icon-button--soft"
             type="button"
             onClick={onClose}
-            aria-label="Cerrar ajustes"
+            aria-label={t("settings.close")}
           >
             <X size={21} aria-hidden="true" />
           </button>
@@ -39,14 +43,44 @@ export default function SettingsModal({
 
         <div className="settings-list">
           <div className="setting-row">
+            <Languages size={22} aria-hidden="true" />
+            <div>
+              <strong id="settings-language-label">{t("language.label")}</strong>
+              <p>{t("settings.languageHint")}</p>
+            </div>
+            <div
+              className="setting-segmented"
+              role="radiogroup"
+              aria-labelledby="settings-language-label"
+              data-testid="settings-language"
+            >
+              {languages.map((language) => (
+                <button
+                  key={language}
+                  type="button"
+                  role="radio"
+                  lang={language}
+                  aria-checked={preferences.language === language}
+                  className={preferences.language === language ? "is-active" : ""}
+                  data-testid={`settings-language-${language}`}
+                  onClick={() => onChange({ ...preferences, language })}
+                >
+                  {t(`language.name.${language}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="setting-row">
             <Volume2 size={22} aria-hidden="true" />
             <div>
-              <strong>Sonido</strong>
-              <p>Efectos al mover y fusionar.</p>
+              <strong>{t("settings.sound")}</strong>
+              <p>{t("settings.soundHint")}</p>
             </div>
             <label className="setting-toggle">
               <input
                 type="checkbox"
+                aria-label={t("settings.sound")}
                 checked={preferences.soundEnabled}
                 onChange={(event) =>
                   onChange({
@@ -62,12 +96,13 @@ export default function SettingsModal({
           <div className="setting-row">
             <Smartphone size={22} aria-hidden="true" />
             <div>
-              <strong>Vibracion</strong>
-              <p>Respuesta tactil en dispositivos compatibles.</p>
+              <strong>{t("settings.haptics")}</strong>
+              <p>{t("settings.hapticsHint")}</p>
             </div>
             <label className="setting-toggle">
               <input
                 type="checkbox"
+                aria-label={t("settings.haptics")}
                 checked={preferences.hapticsEnabled}
                 onChange={(event) =>
                   onChange({
@@ -88,10 +123,10 @@ export default function SettingsModal({
             onClick={onReplayTutorial}
           >
             <RotateCcw size={18} aria-hidden="true" />
-            Ver tutorial de nuevo
+            {t("settings.replayTutorial")}
           </button>
           <button className="button help-modal__button" type="button" onClick={onClose}>
-            Listo
+            {t("settings.done")}
           </button>
         </div>
       </section>
