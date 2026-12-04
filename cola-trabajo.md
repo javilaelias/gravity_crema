@@ -103,7 +103,7 @@
       generado; fila en `PENDIENTES-USUARIO.md`).
       QA: juvinqa APROBADO
       npm run test → 75 passed; npm run build → ok; grep "gU" en src/public → solo el patrón del test; dist sin QA hooks
-- [ ] G6: privacidad y datos — `docs/PRIVACY.md` y `public/privacy.html` (ES/EN, BORRADOR) con el inventario real; sección "Privacidad" en Ajustes enlazada; "Borrar mis datos". Riesgo: mecánico — sin red, auth ni secretos (si aparece algo de eso, sube a seguridad).
+- [x] G6: privacidad y datos — `docs/PRIVACY.md` y `public/privacy.html` (ES/EN, BORRADOR) con el inventario real; sección "Privacidad" en Ajustes enlazada; "Borrar mis datos". Riesgo: mecánico — sin red, auth ni secretos (si aparece algo de eso, sube a seguridad). - cerrado 2026-12-04: G6 — política ES/EN borrador (docs + privacy.html con tema), Ajustes→Privacidad con enlace y Borrar mis datos (prefijo + cachés + recarga), SW v3 con shell acotado, M3 en PENDIENTES
       Inventario: claves `gravity-crema-save-v1`, `-onboarding-v3`, `-preferences-v1`, `-local-stats-v1`,
       `-local-achievements-v1` + caché del service worker; sin red, cuentas, anuncios ni analytics externo. La
       política dice eso y que, si se añade AdMob/Firebase, se actualiza antes.
@@ -117,6 +117,7 @@
       Aceptación: la política coincide con un grep de `localStorage`/`fetch`/plugins (sin datos omitidos ni
       fantasma); borrar datos deja cero claves `gravity-crema-*` (test con almacenamiento inyectable) y la app
       arranca limpia; `privacy.html` entra al build y respeta el tema.
+      QA: juvinqa APROBADO
 - [ ] G7: enganche futuro a CremayGuinda (SOLO documentación, sin código) — `docs/INTEGRACION-CREMAYGUINDA.md`. Riesgo: pequeño (docs).
       Contenido: contrato `GAME_READY`/`GAME_COMPLETE` (score = `game.score`; el `gameId` lo asigna
       CremayGuinda), `USER_INFO`; archivos a cambiar (efecto de fin de partida en `App.tsx`, `main.tsx`, `base`
