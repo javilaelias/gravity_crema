@@ -93,7 +93,7 @@
       Aceptación: tabla de transiciones con duración (todas < 300 ms, modal ≤ 500); con reduce-motion emulado
       sin desplazamiento ni escala y sin parpadeo del loader; el swipe responde sin retraso.
       QA: juvinqa APROBADO
-- [ ] G5: marca final — icono (any + maskable) y splash finales en vector, regenerar iconos web/PWA/Android (`npm run android:assets`), `AppSplash` con la marca final (adapta al tema), favicon y manifest. Riesgo: novedoso — dirección visual nueva.
+- [x] G5: marca final — icono (any + maskable) y splash finales en vector, regenerar iconos web/PWA/Android (`npm run android:assets`), `AppSplash` con la marca final (adapta al tema), favicon y manifest. Riesgo: novedoso — dirección visual nueva. - cerrado 2026-12-04: G5 marca final — símbolo sin letras (pelota sobre fichas) en icono, maskable, favicon y `BrandMark`, splash por tema (web y nativo con `-night`), iconos y mipmaps regenerados, SW v2 con `cache: "reload"`, M4 en PENDIENTES-USUARIO.md.
       Wiring: el "gU" temporal está en `public/favicon.svg`, `public/icons/app-icon.svg`,
       `public/icons/maskable-icon.svg` y `AppSplash` (`src/ui/App.tsx:54-58`); `scripts/generate-android-assets.mjs`
       los lee con `sharp`. Subir `CACHE_NAME` en `public/sw.js:1`: sirve cache-first los archivos sin hash y,
@@ -101,6 +101,8 @@
       Aceptación: sin "gU" temporal (grep); iconos 192/512/maskable y mipmaps regenerados; zona segura del
       maskable verificada; capturas de icono y splash. La aprobación final es M4 (provisional seguro: lo
       generado; fila en `PENDIENTES-USUARIO.md`).
+      QA: juvinqa APROBADO
+      npm run test → 75 passed; npm run build → ok; grep "gU" en src/public → solo el patrón del test; dist sin QA hooks
 - [ ] G6: privacidad y datos — `docs/PRIVACY.md` y `public/privacy.html` (ES/EN, BORRADOR) con el inventario real; sección "Privacidad" en Ajustes enlazada; "Borrar mis datos". Riesgo: mecánico — sin red, auth ni secretos (si aparece algo de eso, sube a seguridad).
       Inventario: claves `gravity-crema-save-v1`, `-onboarding-v3`, `-preferences-v1`, `-local-stats-v1`,
       `-local-achievements-v1` + caché del service worker; sin red, cuentas, anuncios ni analytics externo. La
