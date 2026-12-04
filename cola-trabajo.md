@@ -43,7 +43,7 @@
 
 ## Ítems (un ítem = un cambio OpenSpec)
 
-- [ ] G1: i18n base y pantallas de juego — `src/i18n/` (`es.ts`, `en.ts`, `t(key, params)` tipado), preferencia `language`, selector (Ajustes + barra), `<html lang>`; migrar App, SettingsModal, HowToPlayModal, OnboardingOverlay, TutorialStory, GameOverModal. Riesgo: mecánico — estándar de fábrica ya aprobado, sin contrato externo.
+- [x] G1: i18n base y pantallas de juego — `src/i18n/` (`es.ts`, `en.ts`, `t(key, params)` tipado), preferencia `language`, selector (Ajustes + barra), `<html lang>`; migrar App, SettingsModal, HowToPlayModal, OnboardingOverlay, TutorialStory, GameOverModal. Riesgo: mecánico — estándar de fábrica ya aprobado, sin contrato externo. - cerrado 2026-12-04: G1 i18n base ES/EN — src/i18n tipado, language en preferencias (default ES, storage inyectable), selector barra+Ajustes, <html lang>, 6 pantallas migradas, testids y qa-visual v3
       Wiring: `language` en `UserPreferences` (`src/app/persistence.ts:13`), tolerante a ausente con el mismo
       patrón del cargador (`:60-83`). Ese cargador hoy devuelve el objeto `defaultPreferences` compartido
       (`:64`, `:81`): devolver copia. Introducir aquí el almacenamiento inyectable (parámetro con default
@@ -57,6 +57,7 @@
       Aceptación: sin literal en español en esos archivos (grep); ES↔EN sin recarga y persistente; default ES
       con `localStorage` vacío aunque el navegador sea inglés; preferencias antiguas cargan; test de paridad de
       claves ES/EN; `qa:visual:mobile` corre; typecheck+test+build verdes.
+      QA: juvinqa APROBADO
 - [ ] G2: i18n del resto — CollectionScreen, StatsScreen, AchievementsScreen/Toast, `localAchievements.ts`, fichas (labels por `key`), texto de compartir, `Intl` según idioma en todos los `toLocaleString`, fix `VITE_SHARE_URL`. Riesgo: mecánico.
       Wiring: `toLocaleString("es-PE")` fijo en `App.tsx:352,510,514`, `GameOverModal.tsx:47,55` y
       `StatsScreen.tsx:18`. Labels de fichas hoy en `src/content/onceCremaSafe.json` (`label`, `shortLabel`):
