@@ -118,7 +118,7 @@
       fantasma); borrar datos deja cero claves `gravity-crema-*` (test con almacenamiento inyectable) y la app
       arranca limpia; `privacy.html` entra al build y respeta el tema.
       QA: juvinqa APROBADO
-- [ ] G7: enganche futuro a CremayGuinda (SOLO documentación, sin código) — `docs/INTEGRACION-CREMAYGUINDA.md`. Riesgo: pequeño (docs).
+- [x] G7: enganche futuro a CremayGuinda (SOLO documentación, sin código) — `docs/INTEGRACION-CREMAYGUINDA.md`. Riesgo: pequeño (docs). - cerrado 2026-12-04: G7 hecho — `docs/INTEGRACION-CREMAYGUINDA.md` con contrato GAME_READY/GAME_COMPLETE/USER_INFO según el receptor real, cambios futuros con archivo:línea, 8 correcciones a INSTRUCCIONES.md y veredicto APARTE; sin cambios en src/, public/ ni vite.config.ts.
       Contenido: contrato `GAME_READY`/`GAME_COMPLETE` (score = `game.score`; el `gameId` lo asigna
       CremayGuinda), `USER_INFO`; archivos a cambiar (efecto de fin de partida en `App.tsx`, `main.tsx`, `base`
       en `vite.config.ts`; `sw.js` y manifest con rutas `/` que rompen bajo subruta); `targetOrigin` exacto (NO
@@ -127,6 +127,7 @@
       sigue APARTE en v1.0.0; login/ranking único se hace después en CremayGuinda.
       Aceptación: lista cada cambio futuro con archivo y línea, el contrato y las correcciones señaladas;
       ningún archivo de `src/` ni `vite.config.ts` cambia.
+      QA: juvinqa APROBADO
 - [ ] G8: portabilidad y matriz de QA visual — `qa-visual-mobile.mjs` recorre idioma × tema × 360/412 px × 4 vistas, detecta desbordes de texto en EN y guarda capturas en `qa/mobile-visual`; limpieza de `qa/`. Riesgo: mecánico.
       La clave de onboarding y los selectores ya se corrigieron en G1: aquí solo se amplía la matriz.
       Limpieza: `git rm --cached` de logcat/ANR/XML/PNG sueltos de `qa/` (hoy 44 archivos versionados) +
