@@ -1,11 +1,19 @@
-import { copyFileSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 
 const root = process.cwd();
-const localJdk = path.join(root, ".tools", "jdk21", "jdk-21.0.11+10");
+const jdkRoot = path.join(root, ".tools", "jdk21");
+// Cualquier JDK 21 descomprimido en .tools/jdk21 (la versión exacta cambia al reinstalarlo).
+const localJdk = existsSync(jdkRoot)
+  ? readdirSync(jdkRoot)
+      .filter((name) => name.startsWith("jdk-21"))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+      .map((name) => path.join(jdkRoot, name))
+      .at(-1) ?? ""
+  : "";
 const keystoreProperties = path.join(root, "android", "keystore.properties");
-const gradle = process.platform === "win32" ? "gradlew.bat" : "./gradlew";
+const gradle = process.platform === "win32" ? ".\\gradlew.bat" : "./gradlew";
 const defaultReleaseBundle = path.join(
   root,
   "android",
@@ -24,7 +32,7 @@ const namedReleaseBundle = path.join(
   "outputs",
   "bundle",
   "release",
-  "gravitU-release-v0.1.0-code2.aab",
+  "gravitU-release-v1.0.0-code3.aab",
 );
 
 function run(command, args, options = {}) {
@@ -32,7 +40,7 @@ function run(command, args, options = {}) {
     cwd: root,
     env: {
       ...process.env,
-      ...(existsSync(localJdk) ? { JAVA_HOME: localJdk } : {}),
+      ...(localJdk && existsSync(localJdk) ? { JAVA_HOME: localJdk } : {}),
     },
     shell: process.platform === "win32",
     stdio: "inherit",

@@ -41,8 +41,17 @@ const avdHome = process.env.ANDROID_AVD_HOME
     ? path.join(process.env.USERPROFILE, ".android", ".android", "avd")
     : undefined);
 
+// Serial del AVD (emulator-*): adb nunca apunta a un teléfono conectado.
+let emulatorSerial = process.env.ANDROID_SERIAL?.startsWith("emulator-")
+  ? process.env.ANDROID_SERIAL
+  : undefined;
+
 function run(command, args, options = {}) {
-  const result = spawnSync(command, args, {
+  const fullArgs =
+    command === adb && emulatorSerial && args[0] !== "devices"
+      ? ["-s", emulatorSerial, ...args]
+      : args;
+  const result = spawnSync(command, fullArgs, {
     cwd: root,
     env: {
       ...process.env,
@@ -55,7 +64,7 @@ function run(command, args, options = {}) {
   });
 
   if (result.status !== 0) {
-    throw new Error(`${command} ${args.join(" ")} failed with exit ${result.status}`);
+    throw new Error(`${command} ${fullArgs.join(" ")} failed with exit ${result.status}`);
   }
 
   return result.stdout ?? "";
@@ -72,8 +81,18 @@ function adbOutput(args) {
 }
 
 function isDeviceOnline() {
-  const devices = adbOutput(["devices"]);
-  return devices.split("\n").some((line) => line.includes("\tdevice"));
+  const emulators = adbOutput(["devices"])
+    .split("\n")
+    .map((line) => line.trim().split("\t"))
+    .filter(([serial, state]) => serial.startsWith("emulator-") && state === "device")
+    .map(([serial]) => serial);
+
+  if (emulatorSerial) {
+    return emulators.includes(emulatorSerial);
+  }
+
+  emulatorSerial = emulators[0];
+  return emulatorSerial !== undefined;
 }
 
 function startEmulatorIfNeeded() {
@@ -421,24 +440,56 @@ async function main() {
   const swipeScreenshot = await waitForVisualContent("android-smoke-after-swipe", 60000);
   await assertScreenshotHasContent(swipeScreenshot, "after-swipe");
 
-  tapScaled(705, 255, size);
-  await captureValidatedScreen("android-smoke-settings", swipeScreenshot, {
+  assertWindowText("es", ["PUNTOS", "Idioma: Español"]);
+  await checkTopbarScreens("android-smoke", swipeScreenshot, size);
+
+  // Pasada EN: se cambia el idioma tocando el selector de la barra (sin hook QA).
+  await restartAppAndWait("android-smoke-before-en");
+  tapScaled(topbar.language[0], topbar.language[1], size);
+  await sleep(1500);
+  assertWindowText("en", ["SCORE", "Language: English"]);
+  const englishScreenshot = await captureValidatedScreen("android-smoke-en-loaded");
+  await checkTopbarScreens("android-smoke-en", englishScreenshot, size);
+}
+
+// Centros de la barra superior en px de 1080x2340 (validados en v1.0.0 tras G1/G3:
+// tema, idioma, ajustes, ayuda, reiniciar). El título dispara el hook QA de fin de partida.
+const topbar = {
+  language: [565, 255],
+  settings: [705, 255],
+  help: [850, 255],
+  title: [260, 300],
+};
+
+function assertWindowText(label, expectedTexts) {
+  // Sin distinguir mayúsculas: el árbol de accesibilidad del WebView aplica text-transform.
+  const xml = dumpWindowXml().toLowerCase();
+  const missing = expectedTexts.filter((text) => !xml.includes(text.toLowerCase()));
+
+  if (missing.length > 0) {
+    throw new Error(`Android smoke (${label}) did not find: ${missing.join(", ")}.`);
+  }
+}
+
+async function checkTopbarScreens(prefix, referenceScreenshot, size) {
+  tapScaled(topbar.settings[0], topbar.settings[1], size);
+  await captureValidatedScreen(`${prefix}-settings`, referenceScreenshot, {
     minLightRatio: 0.005,
   });
 
-  const afterSettingsScreenshot = await restartAppAndWait("android-smoke-after-settings");
-  tapScaled(850, 255, size);
-  await captureValidatedScreen("android-smoke-help", afterSettingsScreenshot, {
+  const afterSettingsScreenshot = await restartAppAndWait(`${prefix}-after-settings`);
+  tapScaled(topbar.help[0], topbar.help[1], size);
+  await captureValidatedScreen(`${prefix}-help`, afterSettingsScreenshot, {
     minLightRatio: 0.005,
   });
 
-  const beforeGameOverScreenshot = await restartAppAndWait("android-smoke-before-game-over");
+  const beforeGameOverScreenshot = await restartAppAndWait(`${prefix}-before-game-over`);
   for (let index = 0; index < 5; index += 1) {
-    tapScaled(260, 300, size);
+    tapScaled(topbar.title[0], topbar.title[1], size);
     await sleep(140);
   }
 
-  await captureValidatedScreen("android-smoke-game-over", beforeGameOverScreenshot, {
+  await captureValidatedScreen(`${prefix}-game-over`, beforeGameOverScreenshot, {
     minLightRatio: 0.003,
   });
 }

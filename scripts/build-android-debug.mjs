@@ -1,10 +1,18 @@
-import { copyFileSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 
 const root = process.cwd();
-const localJdk = path.join(root, ".tools", "jdk21", "jdk-21.0.11+10");
-const gradle = process.platform === "win32" ? "gradlew.bat" : "./gradlew";
+const jdkRoot = path.join(root, ".tools", "jdk21");
+// Cualquier JDK 21 descomprimido en .tools/jdk21 (la versión exacta cambia al reinstalarlo).
+const localJdk = existsSync(jdkRoot)
+  ? readdirSync(jdkRoot)
+      .filter((name) => name.startsWith("jdk-21"))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+      .map((name) => path.join(jdkRoot, name))
+      .at(-1) ?? ""
+  : "";
+const gradle = process.platform === "win32" ? ".\\gradlew.bat" : "./gradlew";
 const defaultDebugApk = path.join(
   root,
   "android",
@@ -32,7 +40,7 @@ function run(command, args, options = {}) {
     cwd: root,
     env: {
       ...process.env,
-      ...(existsSync(localJdk) ? { JAVA_HOME: localJdk } : {}),
+      ...(localJdk && existsSync(localJdk) ? { JAVA_HOME: localJdk } : {}),
       ...extraEnv,
     },
     shell: process.platform === "win32",
