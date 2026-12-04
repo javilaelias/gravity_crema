@@ -12,3 +12,10 @@ pnpm-debug.log*
 # Android secrets - no subir al repo
 android/keystore.properties
 android/keystores/
+
+# QA generada (G8): capturas, logcat, ANR y volcados XML. Se versiona solo lo declarado en qa/README.md.
+qa/*
+!qa/README.md
+!qa/g5-marca/
+qa/g5-marca/*
+!qa/g5-marca/*.mjs

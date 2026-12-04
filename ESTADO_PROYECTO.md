@@ -26,7 +26,7 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 
 - Web: `LEVANTAR_WEB.bat` (Vite en `http://127.0.0.1:5173`) o `npm run dev`.
 - Verificación: `npm run typecheck`, `npm run test` (Vitest, entorno node), `npm run build`.
-- QA visual: `npm run qa:visual:mobile -- http://127.0.0.1:5173` (capturas en `qa/mobile-visual`).
+- QA visual: `npm run build && npm run qa:visual:mobile` (es/en × tema × 360/412, falla si hay desbordes; detalle en `archive/2026-12-04-g8-portabilidad-qa-visual`).
 - Android: `npm run android:assets`, `android:sync`, `android:debug`, `android:smoke`, `android:setup-avd` (AVD `GravityCrema_API35_CI`, AOSP API 35 sin Google Play), `android:bundle` (requiere keystore).
 - `CERO.ps1` (`-Validate`, `-AndroidDebug`, `-AndroidBundle`): inventario y arranque.
 
@@ -39,7 +39,7 @@ Fecha de corte: 2026-12-04 (compactado en el alta de rollout; el detalle anterio
 - **Service worker:** sirve cache-first los archivos sin hash; el shell solo se guarda en `/` o `/index.html` (G6); subir `CACHE_NAME` al cambiar archivos sin hash.
 - **Compartir:** en Android manda `https://localhost/` (`App.tsx:358`); se corrige en G2 con `VITE_SHARE_URL`.
 - **Build QA:** `npm run build:qa` habilita el Game Over forzado; el `dist/` normal debe quedar limpio de `qa_force_game_over` y `VITE_ENABLE_QA_HOOKS`.
-- **`qa/`:** hay logcat, ANR, XML y PNG sueltos versionados; se limpian en G8.
+- **`qa/`:** solo se versiona lo declarado en `qa/README.md` (G8); el resto se ignora.
 - **Marca:** "crema" evoca al club; la app no usa escudo, nombre oficial ni "la U".
 
 ## Pendientes

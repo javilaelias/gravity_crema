@@ -1778,6 +1778,33 @@ h2 {
   }
 }
 
+/* Pantallas angostas (G8, QA visual 360 px): el título "gravitU" chocaba con las acciones.
+   Solo bajo 381 px, para no mover las coordenadas del smoke Android (412 dp). */
+@media (max-width: 380px) {
+  .topbar {
+    gap: 8px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .topbar-actions .icon-button,
+  .topbar-actions .topbar-language {
+    width: 40px;
+    height: 40px;
+  }
+
+  .topbar h1 {
+    font-size: 7.5vw;
+  }
+}
+
+/* "ACADEMY" (EN) no cabía en la ficha chica del tutorial. */
+.tutorial-tile--small em {
+  font-size: 0.4rem;
+}
+
 /* Movimiento (G4): entradas cortas, feedback al tocar; el swipe de fichas no se toca. */
 .modal-backdrop,
 .onboarding-backdrop {
